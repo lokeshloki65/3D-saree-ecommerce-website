@@ -1,0 +1,707 @@
+/* ============================================================================
+   KAAVYA SILKS V12 · SENIOR EDITORIAL MASTERPIECE & 60FPS FULL-RESPONSIVE POLISH
+   1. Cinema Dark Atelier Grading on Hero & Feel the Drape
+   2. Full Edge-to-Edge Limited-Time Boutique Drops
+   3. Open Borderless Architectural Try the Look Runway
+   4. Calm Seamless Silk Churidars & Kurtis (Zero Shuffle, Zero White-in-Beige Box!)
+   5. Editorial Magazine Pick a Silk Poster Deck (Typography Behind Clean Cutout!)
+   6. Interactive Brushed-Brass Garment Rail Beneath Illuminated Mirror
+   7. Sculptural Hanging Teak & Brass Loom Stand for Pure 24K Zari
+   8. Borderless Floating Occasion Vault + Upgraded Royal Wine & Gold Footer
+   9. Compact Above-the-Fold PDP Photo + FULL-SCREEN 100dvh Checkout & Jeep Highway
+   10. Rock-Solid GPU Liquid Glass Dock (Zero Scroll Jump!) + Mobile 60fps Optimization
+   ============================================================================ */
+
+/* ============================================================================
+   1. CINEMA DARK GRADING FOR HERO & FEEL THE DRAPE (MASKS AI COMPRESSION CLEANLY!)
+   ============================================================================ */
+.curtain-canvas.v12-cinema-grade {
+  filter: contrast(1.13) saturate(1.16) brightness(0.84);
+  transform: scale(1.015);
+}
+.curtain-vignette.v12-cinema-vignette {
+  background:
+    radial-gradient(circle at 50% 44%, rgba(28, 6, 14, 0.04) 24%, rgba(22, 4, 10, 0.58) 100%),
+    linear-gradient(180deg, rgba(22, 4, 10, 0.42) 0%, transparent 22%, transparent 72%, rgba(24, 5, 11, 0.78) 100%) !important;
+}
+.v12-cinema-drape-stage {
+  position: relative;
+  overflow: hidden;
+  background: #1a060d;
+}
+.drape-hd-video.v12-drape-grade {
+  filter: contrast(1.1) saturate(1.15) brightness(0.95);
+}
+.v12-drape-film-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 45%, transparent 45%, rgba(24, 5, 11, 0.42) 100%);
+}
+
+/* ============================================================================
+   2. FULL EDGE-TO-EDGE LIMITED-TIME BOUTIQUE DROPS (ZERO LEFT/RIGHT GAPS!)
+   ============================================================================ */
+.v12-fullbleed-drops-rail {
+  width: 100% !important;
+  max-width: 100vw !important;
+  padding: 0 !important;
+  overflow: hidden;
+}
+.v12-fullbleed-drops-rail .v11-drag-scrollport {
+  padding-left: 16px;
+  padding-right: 16px;
+}
+.v12-fullbleed-drops-rail .v11-dc-arrow.left {
+  left: 16px !important;
+}
+.v12-fullbleed-drops-rail .v11-dc-arrow.right {
+  right: 16px !important;
+}
+
+/* ============================================================================
+   3. OPEN BORDERLESS ARCHITECTURAL "TRY THE LOOK" RUNWAY
+   ============================================================================ */
+.v12-open-runway {
+  background: linear-gradient(180deg, #ffffff 0%, #fbf8f3 100%) !important;
+}
+.v12-borderless-stage {
+  border: none !important;
+  background: radial-gradient(ellipse at 50% 62%, #f7f0e6 0%, rgba(255, 255, 255, 0) 68%) !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+.v12-runway-arc-light {
+  position: absolute;
+  bottom: 54px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 78%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(168, 121, 40, 0.38), transparent);
+  pointer-events: none;
+}
+.v12-open-editorial {
+  background: transparent !important;
+  border: none !important;
+  border-left: 1px solid rgba(91, 16, 36, 0.1) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 8px 0 8px 34px !important;
+}
+@media (max-width: 1024px) {
+  .v12-open-editorial {
+    border-left: none !important;
+    border-top: 1px solid rgba(91, 16, 36, 0.1) !important;
+    padding: 24px 0 0 !important;
+  }
+}
+
+/* ============================================================================
+   4. SEAMLESS CALM "SILK CHURIDARS & KURTIS" (ZERO SHUFFLE, ZERO BOX MISMATCH!)
+   ============================================================================ */
+.v12-churidar-calm {
+  background: #ffffff !important;
+}
+.v12-pure-canvas {
+  background: #ffffff !important;
+  border-color: rgba(91, 16, 36, 0.09) !important;
+}
+.v12-seamless-stage {
+  background: radial-gradient(circle at 50% 48%, #ffffff 42%, #faf7f2 100%) !important;
+}
+.v12-seamless-stage img {
+  filter: drop-shadow(0 18px 24px rgba(42, 7, 18, 0.12));
+}
+.v12-calm-card {
+  background: #ffffff !important;
+  border: 1.5px solid rgba(91, 16, 36, 0.09) !important;
+  transition: border-color 0.24s ease, box-shadow 0.24s ease, transform 0.24s ease;
+}
+.v12-calm-card.is-spotlighted {
+  border-color: #5b1024 !important;
+  box-shadow: 0 14px 32px rgba(91, 16, 36, 0.12) !important;
+  transform: translateY(-2px);
+}
+.v12-seamless-media {
+  background: radial-gradient(circle at 50% 45%, #ffffff 45%, #fbf8f4 100%) !important;
+}
+.v12-seamless-media img {
+  filter: drop-shadow(0 10px 14px rgba(42, 7, 18, 0.1));
+}
+.v12-ces-bottom-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.v12-ces-pager {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #faf7f2;
+  border: 1px solid var(--border-soft);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.v12-ces-bottom-bar .ces-view-all-card {
+  flex: 1;
+}
+
+/* ============================================================================
+   5. EDITORIAL MAGAZINE "PICK A SILK" POSTER DECK (GIANT TYPE BEHIND MODEL!)
+   ============================================================================ */
+.v12-poster-card {
+  overflow: hidden !important;
+  box-shadow: 0 28px 60px rgba(24, 5, 11, 0.24) !important;
+}
+.v12-poster-bg-type {
+  position: absolute;
+  top: 56px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 96%;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: 46px;
+  line-height: 0.96;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  opacity: 0.16;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+.v12-poster-card .sdc-top,
+.v12-poster-card .sdc-foot {
+  position: relative;
+  z-index: 4;
+}
+.v12-poster-photo {
+  position: relative;
+  z-index: 3;
+}
+.v12-poster-photo img {
+  filter: drop-shadow(0 18px 26px rgba(10, 2, 5, 0.36));
+}
+
+/* ============================================================================
+   6. INTERACTIVE BRUSHED-BRASS GARMENT RAIL UNDER "CURATED IN THE MIRROR."
+   ============================================================================ */
+.v12-garment-rail-bar {
+  position: relative;
+  margin: 28px auto 6px;
+  max-width: 980px;
+  padding-top: 14px;
+}
+.v12-brass-rod {
+  position: absolute;
+  top: 16px;
+  left: 12px;
+  right: 12px;
+  height: 5px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f7df9d 0%, #c6922e 55%, #8a5f14 100%);
+  box-shadow: 0 4px 12px rgba(91, 16, 36, 0.2);
+}
+.v12-rail-hangers-row {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 6px 8px 10px;
+  justify-content: flex-start;
+}
+.v12-rail-hangers-row::-webkit-scrollbar {
+  display: none;
+}
+.v12-hanger-slot {
+  position: relative;
+  flex: 0 0 88px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 6px 8px;
+  border-radius: 14px;
+  border: 1.5px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+}
+.v12-hanger-hook {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  height: 14px;
+  background: linear-gradient(180deg, #b88324, #e9c97b);
+}
+.v12-hanger-slot img {
+  height: 78px;
+  width: auto;
+  max-width: 74px;
+  object-fit: contain;
+  object-position: top center;
+  filter: drop-shadow(0 8px 10px rgba(42, 7, 18, 0.14));
+}
+.v12-hanger-slot small {
+  margin-top: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 80px;
+}
+.v12-hanger-slot.is-active {
+  background: #ffffff;
+  border-color: #c8973e;
+  box-shadow: 0 12px 24px rgba(42, 7, 18, 0.1);
+  transform: translateY(-4px);
+}
+.v12-hanger-slot.is-active small {
+  color: #5b1024;
+}
+
+/* ============================================================================
+   7. SCULPTURAL HANGING LOOM STAND ("PURE 24K ZARI, UNDER EVERY LIGHT.")
+   ============================================================================ */
+.v12-hanging-zari {
+  background: linear-gradient(180deg, #ffffff 0%, #faf6f0 100%);
+}
+.v12-hanger-rig {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 26px;
+}
+.v12-hanger-cords {
+  position: absolute;
+  top: 0;
+  width: 68%;
+  height: 30px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.vhc-cord {
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(168, 121, 40, 0.15), #b5842a);
+}
+.v12-teak-dowel {
+  position: relative;
+  width: min(520px, 98%);
+  height: 18px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #6b3f23 0%, #3d1f0e 58%, #261208 100%);
+  box-shadow: 0 10px 24px rgba(32, 12, 6, 0.28);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.vtd-cap {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f9e2a6, #b88426 68%, #6d4a0f);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.24);
+  margin: 0 -6px;
+}
+.v12-draped-silk-canvas {
+  position: relative;
+  width: min(465px, 90%);
+  aspect-ratio: 4 / 4.35;
+  margin-top: -6px;
+  border-radius: 4px 4px 28px 28px;
+  overflow: hidden;
+  cursor: ew-resize;
+  box-shadow:
+    0 28px 60px rgba(42, 7, 18, 0.22),
+    inset 0 14px 24px rgba(18, 4, 8, 0.28);
+  transition: transform 0.22s ease-out;
+  will-change: transform;
+}
+.v12-hanger-floor-shadow {
+  width: 64%;
+  height: 18px;
+  margin-top: 16px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(42, 7, 18, 0.2) 0%, transparent 70%);
+}
+
+/* ============================================================================
+   8. BORDERLESS FLOATING "THE OCCASION VAULT." + ROYAL WINE & GOLD FOOTER
+   ============================================================================ */
+.v12-borderless-vault {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 16px 0 40px !important;
+}
+.v12-open-spotlight {
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+.v12-open-spotlight:hover {
+  box-shadow: none !important;
+}
+.v12-spot-float {
+  position: relative;
+  height: 430px !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+}
+.v12-spot-aura {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245, 216, 142, 0.28) 0%, rgba(250, 244, 234, 0) 70%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.v12-spot-float img {
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 24px 30px rgba(42, 7, 18, 0.16));
+}
+.v12-spot-shadow {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 170px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(42, 7, 18, 0.22) 0%, transparent 72%);
+}
+.v12-open-spotlight .v11-ov-spot-caption {
+  margin-top: 10px;
+  padding: 14px 20px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid var(--border-soft);
+  box-shadow: 0 12px 28px rgba(42, 7, 18, 0.06);
+}
+
+/* Upgraded Royal Plum-Burgundy & Antique Gold Luxury Footer (Unified Desktop + Mobile!) */
+.kaavya-enterprise-footer.v12-royal-footer {
+  background:
+    radial-gradient(ellipse at 18% 0%, rgba(128, 22, 52, 0.42) 0%, transparent 55%),
+    linear-gradient(165deg, #2d0916 0%, #1d060f 56%, #14040a 100%) !important;
+  border-top: 1px solid rgba(245, 216, 142, 0.34) !important;
+}
+.v12-royal-footer .kef-trust-band {
+  border-bottom: 1px solid rgba(245, 216, 142, 0.16) !important;
+}
+.v12-royal-footer .kef-col small {
+  color: #f5d88e !important;
+}
+.v12-royal-footer .kef-bottom-bar {
+  border-top: 1px solid rgba(245, 216, 142, 0.16) !important;
+}
+
+/* Restore full unified footer on Mobile (overrides v11 accordion hiding!) */
+@media (max-width: 768px) {
+  .v12-royal-footer .kef-main-grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+    padding: 24px 18px !important;
+  }
+  .v12-royal-footer .kef-trust-band {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    padding: 20px 14px !important;
+  }
+  .v12-royal-footer {
+    padding-bottom: 92px !important;
+  }
+}
+
+/* ============================================================================
+   9. COMPACT ABOVE-THE-FOLD PDP IMAGE + FULL-SCREEN 100dvh CHECKOUT & JEEP HIGHWAY
+   ============================================================================ */
+.pdp-photo-stage-wrap .pdp-main-photo-box {
+  flex: 0 0 auto !important;
+  height: 465px !important;
+  max-height: 465px !important;
+  min-height: 0 !important;
+  background: radial-gradient(circle at 50% 45%, #ffffff 42%, #faf6f0 100%) !important;
+}
+.pdp-photo-stage-wrap .pdp-main-photo-box .pdp-main-img {
+  height: 100% !important;
+  max-height: 432px !important;
+  width: auto !important;
+  max-width: 100% !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+}
+@media (max-width: 768px) {
+  .pdp-photo-stage-wrap .pdp-main-photo-box {
+    flex: 0 0 auto !important;
+    height: 330px !important;
+    max-height: 330px !important;
+  }
+  .pdp-photo-stage-wrap .pdp-main-photo-box .pdp-main-img {
+    max-height: 300px !important;
+  }
+}
+
+/* FULL-SCREEN LUXURY CHECKOUT (100vw x 100dvh on BOTH Desktop & Mobile!) */
+.v12-fullscreen-checkout-wrap {
+  padding: 0 !important;
+  align-items: stretch !important;
+  justify-content: stretch !important;
+  background: #faf7f2 !important;
+}
+.v12-fullscreen-checkout {
+  width: 100vw !important;
+  max-width: 100vw !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  border-radius: 0 !important;
+  border: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  background: #faf7f2 !important;
+  overflow: hidden !important;
+}
+.v12-fullscreen-checkout .chk-head {
+  flex-shrink: 0;
+  padding: 16px 32px !important;
+  background: #ffffff !important;
+  border-bottom: 1px solid var(--border-soft) !important;
+}
+.v12-fullscreen-checkout .chk-body {
+  flex: 1 !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+  padding: 28px 36px 48px !important;
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+.v12-chk-two-col {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.85fr);
+  gap: 28px;
+  align-items: start;
+}
+.v12-chk-left-col {
+  background: #ffffff;
+  border: 1px solid var(--border-soft);
+  border-radius: 22px;
+  padding: 24px;
+}
+.v12-chk-summary-col {
+  background: #ffffff;
+  border: 1px solid var(--border-soft);
+  border-radius: 22px;
+  padding: 22px;
+  position: sticky;
+  top: 0;
+  box-shadow: 0 18px 40px rgba(42, 7, 18, 0.06);
+}
+.v12-chk-mini-items {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 250px;
+  overflow-y: auto;
+}
+.v12-cmi-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 12px;
+  background: #faf8f4;
+}
+.v12-cmi-row img {
+  width: 44px;
+  height: 54px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #fff;
+  flex-shrink: 0;
+}
+.v12-cmi-copy {
+  flex: 1;
+  min-width: 0;
+}
+.v12-cmi-copy strong {
+  display: block;
+  font-size: 12.5px;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.v12-cmi-copy small {
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+.v12-cmi-row b {
+  font-size: 13px;
+  color: var(--wine);
+  white-space: nowrap;
+}
+.v12-chk-bill {
+  margin: 16px 0;
+  padding: 14px 0;
+  border-top: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--border-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+}
+.v12-chk-bill > div {
+  display: flex;
+  justify-content: space-between;
+  color: var(--ink-muted);
+}
+.v12-chk-bill .is-save b {
+  color: #065f46;
+}
+.v12-chk-bill .is-total {
+  margin-top: 4px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border-soft);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 800;
+}
+.v12-chk-bill .is-total strong {
+  font-size: 22px;
+  color: var(--wine);
+}
+.v12-chk-pay-btn {
+  width: 100%;
+  justify-content: center;
+  padding: 14px 20px !important;
+  font-size: 14.5px !important;
+}
+
+/* VISIBLE FULL-SCREEN DELIVERY JEEP HIGHWAY ANIMATION (DESKTOP + MOBILE!) */
+.v12-full-success {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: calc(100dvh - 110px);
+}
+.v12-jeep-highway {
+  position: relative !important;
+  width: min(560px, 100%) !important;
+  height: 116px !important;
+  margin: 0 auto 20px !important;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #fdf8ee 0%, #f4ead6 68%, #2a181e 68%, #1c1014 100%);
+  border: 1px solid rgba(200, 151, 62, 0.35);
+  overflow: hidden !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.v12-highway-dashes {
+  position: absolute;
+  bottom: 15px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: repeating-linear-gradient(90deg, #f5d88e 0 22px, transparent 22px 42px);
+  opacity: 0.72;
+}
+.v12-jeep-actor {
+  position: relative;
+  z-index: 3;
+  margin-top: 10px;
+}
+.v12-check-badge {
+  position: relative !important;
+  inset: auto !important;
+  margin-left: 8px;
+  margin-top: -12px;
+  width: 52px !important;
+  height: 52px !important;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #10b981, #047857);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 12px 26px rgba(4, 120, 87, 0.36);
+  z-index: 4;
+}
+
+@media (max-width: 900px) {
+  .v12-fullscreen-checkout .chk-head {
+    padding: 12px 14px !important;
+  }
+  .v12-fullscreen-checkout .chk-body {
+    padding: 14px 14px 36px !important;
+  }
+  .v12-chk-two-col {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+  .v12-chk-left-col,
+  .v12-chk-summary-col {
+    padding: 16px 14px !important;
+  }
+  .v12-chk-summary-col {
+    position: static !important;
+  }
+  .v12-jeep-highway {
+    height: 104px !important;
+  }
+}
+
+/* ============================================================================
+   10. ROCK-SOLID ZERO-JUMP LIQUID DOCK + MOBILE 60FPS SMOOTHNESS ENGINE
+   ============================================================================ */
+.v12-stable-dock {
+  position: fixed !important;
+  left: 50% !important;
+  bottom: max(10px, env(safe-area-inset-bottom)) !important;
+  transform: translate3d(-50%, 0, 0) !important;
+  will-change: transform;
+  contain: layout style;
+}
+.v12-gpu-lens {
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  will-change: transform;
+}
+
+@media (max-width: 768px) {
+  /* Kill expensive blur/filter paint lag on mobile scrolling for locked 60fps! */
+  .v11-liquid-swipe-dock .mld-glass-pill {
+    backdrop-filter: blur(12px) saturate(140%) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(140%) !important;
+  }
+  .v11-mirror-glint {
+    animation: none !important;
+    opacity: 0.18 !important;
+  }
+  .v12-spot-float {
+    height: 310px !important;
+  }
+  .v12-draped-silk-canvas {
+    width: 92% !important;
+  }
+}

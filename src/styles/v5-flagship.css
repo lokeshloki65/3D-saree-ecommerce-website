@@ -1,0 +1,882 @@
+/* ============================================================================
+   KAAVYA SILKS V5 · FULL-SPECTRUM FLAGSHIP BOUTIQUE + ENTERPRISE OPS STYLING
+   - HD Silk-Weaving Video Preloader (loom_weave_splash.mp4)
+   - Live Offers Banner Carousel + Ticking Super Deals Strip (₹149–₹199 Deals!)
+   - Crystal-Chandelier Full-Screen Auth Photography Integration
+   - Authentic Dual-Panel Split Razorpay Checkout UI (Kaavya Left + White QR/UPI Right)
+   - Admin Credential Gate, Direct Slash-URL Quick-Launch Bar, Cloudinary Upload
+   - Rich 4-Column Flagship Footer Quick Links
+   - Crisp High-Contrast Professional Typography Across Mobile / Tablet / Desktop / TV
+   ============================================================================ */
+
+/* Crisp Base Readability Across Every Screen Size */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ============================================================================
+   1. HD SILK-WEAVING VIDEO PRELOADER
+   ============================================================================ */
+.atelier-preloader {
+  overflow: hidden;
+}
+.ap-bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.44;
+  transform: scale(1.04);
+  pointer-events: none;
+}
+.ap-scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 44%, rgba(52, 8, 22, 0.36) 0%, rgba(18, 3, 8, 0.88) 100%);
+  pointer-events: none;
+}
+.ap-inner {
+  position: relative;
+  z-index: 2;
+}
+.ap-bar-track {
+  width: 196px;
+  height: 2.5px;
+  margin-top: 8px;
+  border-radius: 999px;
+  background: rgba(255, 248, 239, 0.2);
+  overflow: hidden;
+}
+.ap-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #b88732 0%, #f5d88e 100%);
+}
+
+/* ============================================================================
+   2. LIVE OFFERS BANNER CAROUSEL + TICKING SUPER DEALS STRIP
+   ============================================================================ */
+.offers-hub-section {
+  padding: 64px 0 36px;
+  background: linear-gradient(180deg, #faf7f2 0%, #faf7f2 100%);
+}
+
+.offer-banner-carousel {
+  position: relative;
+  border-radius: 26px;
+  overflow: hidden;
+  background: #23060f;
+  box-shadow: 0 26px 64px rgba(42, 7, 18, 0.14);
+}
+.obc-slide {
+  position: relative;
+  min-height: 296px;
+  display: flex;
+  align-items: center;
+  padding: 40px 48px 54px;
+}
+.obc-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.46;
+  pointer-events: none;
+}
+.obc-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    96deg,
+    rgba(24, 4, 11, 0.94) 0%,
+    rgba(66, 11, 28, 0.74) 56%,
+    rgba(24, 4, 11, 0.34) 100%
+  );
+  pointer-events: none;
+}
+.obc-content {
+  position: relative;
+  z-index: 2;
+  max-width: 610px;
+  color: #fff8ef;
+}
+.obc-badge {
+  display: inline-block;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: rgba(244, 215, 142, 0.16);
+  border: 1px solid rgba(244, 215, 142, 0.48);
+  color: #f5d88e;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+.obc-content h3 {
+  margin-top: 12px;
+  font-family: var(--font-serif);
+  font-size: clamp(24px, 3vw, 38px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+.obc-content p {
+  margin: 10px 0 20px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: rgba(255, 248, 239, 0.88);
+}
+
+.obc-controls {
+  position: absolute;
+  right: 26px;
+  bottom: 20px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.obc-controls > button {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 248, 239, 0.3);
+  background: rgba(18, 3, 8, 0.6);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.obc-controls > button:hover {
+  background: #5b1024;
+}
+.obc-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.obc-dots button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255, 248, 239, 0.35);
+  cursor: pointer;
+  transition: all 0.24s ease;
+}
+.obc-dots button.active {
+  width: 24px;
+  background: #f5d88e;
+}
+
+/* Super Deals Countdown Block */
+.super-deals-block {
+  margin-top: 34px;
+}
+.sdb-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.sdb-head h3 {
+  margin-top: 4px;
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+.sdb-timer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: #2a0712;
+  color: #fff8ef;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 10px 24px rgba(42, 7, 18, 0.16);
+}
+.sdb-timer-pill svg {
+  color: #f5d88e;
+}
+.sdb-timer-pill strong {
+  font-family: var(--font-num);
+  font-weight: 800;
+  color: #f5d88e;
+  letter-spacing: 0.04em;
+}
+
+.sdb-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.sdb-card {
+  background: #ffffff;
+  border: 1px solid var(--border-soft);
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.sdb-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 44px rgba(42, 7, 18, 0.09);
+}
+.sdb-img-box {
+  position: relative;
+  width: 100%;
+  height: 234px;
+  background: radial-gradient(circle at 50% 48%, #ffffff 0%, #f5efe6 100%);
+  border: none;
+  padding: 36px 16px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.sdb-img-box img {
+  position: relative;
+  z-index: 1;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 18px rgba(42, 12, 20, 0.14));
+}
+.sdb-deal-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 3;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #5b1024;
+  color: #f5d88e;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+.sdb-meta {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 6px;
+}
+.sdb-meta small {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--wine);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.sdb-title-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.3;
+  cursor: pointer;
+}
+.sdb-title-btn:hover {
+  color: var(--wine);
+}
+.sdb-price-row {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.sdb-price-row strong {
+  font-family: var(--font-num);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--ink);
+  margin-right: 6px;
+}
+.sdb-price-row del {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+/* ============================================================================
+   3. CRYSTAL CHANDELIER AUTH PHOTOGRAPHY INTEGRATION
+   ============================================================================ */
+.auth-fs-art {
+  position: relative;
+  overflow: hidden;
+}
+.auth-art-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+}
+.auth-art-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    162deg,
+    rgba(24, 4, 11, 0.72) 0%,
+    rgba(58, 9, 24, 0.64) 48%,
+    rgba(18, 3, 8, 0.92) 100%
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+.auth-art-content {
+  position: relative;
+  z-index: 2;
+}
+.auth-wave-card.has-photo {
+  position: relative;
+  overflow: hidden;
+  background: #2a0712;
+}
+.awc-photo-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.54;
+  z-index: 0;
+  pointer-events: none;
+}
+.awc-photo-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(155deg, rgba(42, 7, 18, 0.72) 0%, rgba(22, 4, 10, 0.88) 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+.awc-inner {
+  position: relative;
+  z-index: 2;
+}
+
+/* ============================================================================
+   4. AUTHENTIC DUAL-PANEL SPLIT RAZORPAY CHECKOUT UI
+   ============================================================================ */
+.checkout-modal-shell {
+  width: min(880px, 100%) !important;
+}
+.rzp-split-pane {
+  padding-top: 2px;
+}
+.rzp-dual-shell {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(28, 19, 22, 0.13);
+  box-shadow: 0 18px 44px rgba(28, 19, 22, 0.08);
+  background: #ffffff;
+}
+.rzp-brand-sidebar {
+  background: linear-gradient(168deg, #520d21 0%, #24050e 100%);
+  color: #fff8ef;
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.rbs-logo-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.rbs-logo-row strong {
+  display: block;
+  font-family: var(--font-logo);
+  font-size: 18px;
+  letter-spacing: 0.18em;
+  color: #fff8ef;
+}
+.rbs-logo-row small {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: #f5d88e;
+}
+.rbs-amount-box {
+  padding: 15px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(245, 216, 142, 0.25);
+}
+.rbs-amount-box span {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255, 248, 239, 0.72);
+}
+.rbs-amount-box strong {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-num);
+  font-size: 28px;
+  font-weight: 800;
+  color: #ffffff;
+}
+.rbs-amount-box small {
+  display: block;
+  margin-top: 4px;
+  font-size: 11.5px;
+  color: #f5d88e;
+}
+.rbs-client-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.rbs-client-meta small {
+  display: block;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: rgba(255, 248, 239, 0.58);
+}
+.rbs-client-meta b {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #fff8ef;
+}
+.rbs-secured-foot {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 248, 239, 0.14);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  color: rgba(255, 248, 239, 0.8);
+}
+
+.rzp-white-console {
+  background: #ffffff;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.rzp-qr-row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 13px 14px;
+  border-radius: 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+.rzp-qr-box {
+  flex: 0 0 98px;
+  padding: 3px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  display: grid;
+  place-items: center;
+}
+.rzp-qr-copy strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 800;
+  color: #0f172a;
+}
+.rzp-qr-copy p {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #475569;
+}
+.rzp-brand-badges {
+  margin-top: 9px;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.rzp-brand-badges span {
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 800;
+}
+.rbb-gpay {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+.rbb-phonepe {
+  background: #f3e8ff;
+  color: #6b21a8;
+}
+.rbb-paytm {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+.rbb-bhim {
+  background: #ecfdf5;
+  color: #047857;
+}
+.rzp-app-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.rzp-app-dot.app-googlepay {
+  background: #2563eb;
+}
+.rzp-app-dot.app-phonepe {
+  background: #7c3aed;
+}
+.rzp-app-dot.app-paytm {
+  background: #0284c7;
+}
+.rzp-app-dot.app-bhimupi {
+  background: #059669;
+}
+
+/* ============================================================================
+   5. ADMIN CREDENTIAL GATE, DIRECT URL QUICKBAR, CLOUDINARY & AVATAR UPLOAD
+   ============================================================================ */
+.admin-lock-overlay {
+  display: grid !important;
+  place-items: center;
+  padding: 24px;
+  background: radial-gradient(circle at 28% 20%, #440a1c 0%, #170309 100%) !important;
+}
+.admin-lock-card {
+  width: min(460px, 100%);
+  background: #ffffff;
+  border-radius: 26px;
+  padding: 30px;
+  box-shadow: 0 34px 90px rgba(0, 0, 0, 0.48);
+}
+.alc-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.alc-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: #5b1024;
+  color: #f5d88e;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.alc-head small {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--wine);
+}
+.alc-head h2 {
+  margin-top: 2px;
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.alc-sub {
+  margin: 12px 0 20px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+.alc-err {
+  padding: 10px 13px;
+  border-radius: 11px;
+  background: #fef2f2;
+  border: 1px solid rgba(185, 28, 28, 0.35);
+  color: #b91c1c;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.admin-top-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.admin-url-quickbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid var(--border-soft);
+}
+.admin-url-quickbar small {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--wine);
+}
+.auq-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.auq-pills button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(91, 16, 36, 0.22);
+  background: var(--ivory);
+  color: var(--wine);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.auq-pills button:hover {
+  background: var(--wine);
+  border-color: var(--wine);
+  color: #ffffff;
+}
+
+.admin-upload-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.admin-upload-preview {
+  width: 64px;
+  height: 76px;
+  object-fit: contain;
+  border-radius: 12px;
+  background: var(--ivory);
+  border: 1px solid var(--border-soft);
+}
+.admin-upload-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: var(--ivory);
+  border: 1.5px dashed rgba(91, 16, 36, 0.38);
+  color: var(--wine);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pc-avatar-upload {
+  position: relative;
+  cursor: pointer;
+  overflow: visible !important;
+}
+.pc-avatar-upload img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+.pc-cam-badge {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--wine);
+  color: #fff8ef;
+  border: 2px solid #ffffff;
+  display: grid;
+  place-items: center;
+}
+
+/* ============================================================================
+   6. RICH 4-COLUMN LUXURY FOOTER QUICK LINKS
+   ============================================================================ */
+.footer-shell {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 28px !important;
+}
+.ghost-light-btn {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1.5px solid rgba(245, 216, 142, 0.45) !important;
+  color: #fff8ef !important;
+  cursor: pointer;
+}
+.ghost-light-btn:hover {
+  background: rgba(245, 216, 142, 0.18) !important;
+}
+.footer-brand {
+  max-width: 720px;
+}
+.footer-quick-columns {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(255, 248, 239, 0.14);
+  width: 100%;
+}
+.footer-quick-columns > div {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.footer-quick-columns small {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: #f5d88e;
+  margin-bottom: 4px;
+}
+.footer-quick-columns button {
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
+  color: rgba(255, 248, 239, 0.86);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.18s ease;
+}
+.footer-quick-columns button:hover {
+  color: #f5d88e;
+}
+.footer-quick-columns strong {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #ffffff;
+}
+.footer-quick-columns span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: rgba(255, 248, 239, 0.78);
+}
+
+/* ============================================================================
+   7. MULTI-DEVICE RESPONSIVE RULES (TV >= 1800px · TABLET · MOBILE 390px)
+   ============================================================================ */
+@media (min-width: 1800px) {
+  .sdb-grid {
+    gap: 22px;
+  }
+  .obc-slide {
+    min-height: 340px;
+    padding: 48px 56px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .sdb-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .footer-quick-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 780px) {
+  .rzp-dual-shell {
+    grid-template-columns: 1fr;
+  }
+  .rzp-brand-sidebar {
+    padding: 16px 18px;
+    gap: 12px;
+  }
+  .rbs-client-meta {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .rzp-white-console {
+    padding: 16px;
+  }
+  .rzp-qr-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .offers-hub-section {
+    padding: 36px 0 24px;
+  }
+  .obc-slide {
+    min-height: 260px;
+    padding: 24px 20px 60px;
+  }
+  .obc-controls {
+    right: 16px;
+    bottom: 14px;
+  }
+  .sdb-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .sdb-img-box {
+    height: 162px;
+    padding: 10px;
+  }
+  .sdb-meta {
+    padding: 10px 11px 12px;
+  }
+  .sdb-title-btn {
+    font-size: 13px;
+  }
+  .sdb-price-row strong {
+    font-size: 14.5px;
+  }
+  .sdb-price-row .ec-bag-btn {
+    padding: 6px 9px;
+    font-size: 11px;
+  }
+  .footer-quick-columns {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .admin-lock-card {
+    padding: 22px 18px;
+  }
+}

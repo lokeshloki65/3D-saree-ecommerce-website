@@ -1,0 +1,551 @@
+/* ============================================================================
+   KAAVYA SILKS V9 · FULL-BLEED AMAZON/FLIPKART BANNERS, 1-LINE ADDRESS BAR,
+   CURATED CATEGORY SPOTLIGHT SHELF, SILK EMBERS & 3-DEVICE RESPONSIVE MASTERY
+   (Desktop >= 1100px | Tablet 769px–1099px | Mobile <= 768px · Locked 60fps!)
+   ============================================================================ */
+
+/* ============================================================================
+   1. AMAZON / FLIPKART 1-LINE SAVED DELIVERY ADDRESS BAR & MODAL
+   ============================================================================ */
+.shop-address-strip-wrap {
+  background: #fdf9f3;
+  border-bottom: 1px solid var(--border-soft);
+}
+.qab-one-line {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(91, 16, 36, 0.14);
+  background: #ffffff;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.qab-one-line:hover {
+  border-color: var(--wine);
+  box-shadow: 0 6px 18px rgba(91, 16, 36, 0.08);
+}
+.qab-one-line.is-compact {
+  padding: 9px 12px;
+  background: #faf7f2;
+}
+.qab-pin {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #fdf2f4;
+  color: var(--wine);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.qab-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 12.5px;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.qab-eta-chip {
+  font-style: normal;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #ecfdf5;
+  color: #065f46;
+  font-size: 11px;
+  font-weight: 700;
+}
+.qab-change-pill {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #5b1024;
+  color: #f5d88e;
+  font-size: 11px;
+  font-weight: 700;
+}
+.qab-modal-card {
+  width: min(560px, 94vw);
+  max-height: 86vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 24px;
+  box-shadow: 0 32px 80px rgba(20, 5, 10, 0.36);
+  border: 1px solid var(--border-soft);
+}
+.qab-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--border-soft);
+  background: #faf7f2;
+}
+.qab-modal-head small {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--wine);
+}
+.qab-modal-head h3 {
+  margin: 3px 0 0;
+  font-family: var(--font-serif);
+  font-size: 21px;
+}
+.qab-modal-body {
+  padding: 18px 22px 22px;
+}
+.qab-empty {
+  font-size: 13px;
+  color: var(--ink-muted);
+  margin: 0 0 10px;
+}
+.qab-addr-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.qab-addr-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 14px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border-soft);
+  cursor: pointer;
+}
+.qab-addr-item.is-active {
+  border-color: var(--wine);
+  background: #fdf6f4;
+}
+.qai-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.qai-sel-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #ecfdf5;
+  color: #065f46;
+  font-size: 10.5px;
+  font-weight: 800;
+}
+.qai-main p {
+  margin: 6px 0 3px;
+  font-size: 12.5px;
+  color: var(--ink);
+}
+.qai-main small {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+.qai-edit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border-soft);
+  background: #fff;
+  color: var(--wine);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ============================================================================
+   2. FULL-BLEED EDGE-TO-EDGE AMAZON / FLIPKART STYLE HERO CAROUSEL
+   ============================================================================ */
+.v9-offers-suite {
+  gap: 24px;
+}
+.v9-fullbleed-carousel {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 410px !important;
+  border-radius: 0 !important;
+  box-shadow: 0 18px 44px rgba(24, 5, 11, 0.14) !important;
+}
+.v9-fullbleed-slide {
+  padding: 0 !important;
+}
+.v9-banner-img {
+  opacity: 0.92 !important;
+  object-position: center 22% !important;
+  transition: transform 5.5s ease-out;
+  transform: scale(1);
+}
+.v9-banner-img.is-zooming {
+  transform: scale(1.045);
+}
+.v9-banner-scrim {
+  background: linear-gradient(
+    90deg,
+    rgba(20, 4, 10, 0.88) 0%,
+    rgba(28, 6, 14, 0.64) 42%,
+    rgba(20, 4, 10, 0.12) 74%,
+    rgba(20, 4, 10, 0.04) 100%
+  ) !important;
+}
+.v9-banner-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 0 64px;
+}
+.v9-banner-copy {
+  max-width: 560px;
+}
+.v9-side-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 6;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(18, 4, 9, 0.56);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.v9-side-arrow:hover {
+  background: #5b1024;
+  transform: translateY(-50%) scale(1.08);
+}
+.v9-side-arrow.left { left: 16px; }
+.v9-side-arrow.right { right: 16px; }
+.v9-banner-dots {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  display: flex;
+  gap: 8px;
+}
+.v9-banner-dots button {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  transition: all 0.28s ease;
+}
+.v9-banner-dots button.active {
+  width: 30px;
+  background: #f5d88e;
+}
+
+/* ============================================================================
+   3. CURATED MULTI-CATEGORY SPOTLIGHT SHELF (6 Rich Category Tiles!)
+   ============================================================================ */
+.v9-category-shelf {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0 8px;
+}
+.v9-cat-tile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 16px;
+  border: 1.5px solid var(--border-soft);
+  background: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(42, 7, 18, 0.04);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.v9-cat-tile.is-active {
+  border-color: var(--wine);
+  background: #fdf4f6;
+}
+.v9-ct-img {
+  width: 48px;
+  height: 58px;
+  border-radius: 10px;
+  background: #faf6ef;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.v9-ct-img img {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: top center;
+}
+.v9-ct-meta {
+  min-width: 0;
+}
+.v9-ct-meta strong {
+  display: block;
+  font-size: 12.5px;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.v9-ct-meta small {
+  display: block;
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 5-Pillar PDP Promise Bar */
+.v9-five-pillars {
+  grid-template-columns: repeat(5, 1fr) !important;
+}
+
+/* ============================================================================
+   4. AMBIENT 24K GOLD SILK EMBERS ON LOGIN ART PANEL
+   ============================================================================ */
+.auth-gold-embers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  overflow: hidden;
+}
+.age-mote {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff3c4 0%, #c8973e 70%, transparent 100%);
+  opacity: 0;
+  animation: emberFloat 8s ease-in-out infinite;
+}
+.age-mote.m-0 { left: 14%; bottom: 12%; animation-delay: 0s; }
+.age-mote.m-1 { left: 32%; bottom: 22%; animation-delay: 1.4s; width: 4px; height: 4px; }
+.age-mote.m-2 { left: 54%; bottom: 10%; animation-delay: 2.8s; width: 6px; height: 6px; }
+.age-mote.m-3 { left: 72%; bottom: 26%; animation-delay: 0.7s; }
+.age-mote.m-4 { left: 22%; bottom: 44%; animation-delay: 3.5s; width: 4px; height: 4px; }
+.age-mote.m-5 { left: 64%; bottom: 48%; animation-delay: 4.4s; }
+.age-mote.m-6 { left: 42%; bottom: 30%; animation-delay: 5.2s; width: 3.5px; height: 3.5px; }
+@keyframes emberFloat {
+  0% { transform: translateY(0) scale(0.6); opacity: 0; }
+  25% { opacity: 0.75; }
+  75% { opacity: 0.55; }
+  100% { transform: translateY(-130px) translateX(18px) scale(1.1); opacity: 0; }
+}
+
+/* ============================================================================
+   5. THREE-DEVICE RESPONSIVE MASTERY (TABLET 820px + MOBILE 390px · ZERO LAG!)
+   ============================================================================ */
+/* Tablet Dedicated Layout (769px – 1099px) */
+@media (max-width: 1099px) and (min-width: 769px) {
+  .v9-fullbleed-carousel {
+    height: 320px !important;
+  }
+  .v9-banner-inner {
+    padding: 0 54px;
+  }
+  .v9-category-shelf {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .shop-4col-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+  .v9-five-pillars {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+  .auth-seamless-v8 {
+    grid-template-columns: 0.92fr 1.08fr !important;
+  }
+}
+
+/* Mobile Dedicated Layout (<= 768px) */
+@media (max-width: 768px) {
+  .v9-fullbleed-carousel {
+    height: 268px !important;
+  }
+  .v9-banner-inner {
+    padding: 0 20px;
+  }
+  .v9-banner-copy h2 {
+    font-size: 22px !important;
+    margin: 8px 0 6px !important;
+  }
+  .v9-banner-copy p {
+    font-size: 12px !important;
+    margin-bottom: 12px !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .v9-side-arrow {
+    display: none;
+  }
+  .v9-category-shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .v9-cat-tile {
+    padding: 8px;
+  }
+  .v9-ct-img {
+    width: 38px;
+    height: 46px;
+  }
+  .v9-five-pillars {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  .qab-eta-chip {
+    display: none;
+  }
+  .ecom-card .ec-media {
+    height: 196px !important;
+  }
+}
+
+/* ============================================================================
+   6. FINAL 3-DEVICE MICRO-POLISH (Tablet Split Auth, Mobile 2-Col Grid, PDP Size Pills)
+   ============================================================================ */
+.psp-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.psp-head small {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.psp-guide-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border-soft);
+  background: #fff;
+  color: var(--wine);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pdp-size-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pdp-size-pills button {
+  min-width: 44px;
+  padding: 8px 13px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-soft);
+  background: #fff;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.pdp-size-pills button.active {
+  background: #5b1024;
+  border-color: #5b1024;
+  color: #f5d88e;
+}
+
+@media (max-width: 1099px) and (min-width: 769px) {
+  .auth-seamless-v8 {
+    display: grid !important;
+    grid-template-columns: 0.92fr 1.08fr !important;
+  }
+  .auth-seamless-v8 .auth-fs-art {
+    display: flex !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .ecom-cards-grid.shop-4col-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  .shop-4col-grid .ec-body {
+    padding: 9px 10px 11px;
+  }
+  .shop-4col-grid .ec-title-btn {
+    font-size: 12.5px;
+  }
+  .shop-4col-grid .ec-bag-btn {
+    padding: 6px 9px;
+    font-size: 11px;
+  }
+}
+
+/* Critical CSS Grid min-width:0 fix so horizontal strips NEVER stretch .shop-catalog-main on mobile! */
+.shop-flipkart-layout,
+.shop-flipkart-layout > *,
+.shop-catalog-main,
+.explore-reco-strip {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+.shop-4col-grid {
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+.shop-4col-grid .ecom-card {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+@media (max-width: 440px) {
+  .shop-4col-grid .ec-foot {
+    gap: 5px;
+  }
+  .shop-4col-grid .ec-foot del {
+    display: none;
+  }
+  .shop-4col-grid .ec-cat-pill {
+    max-width: 112px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}

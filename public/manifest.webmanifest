@@ -1,0 +1,10 @@
+{
+  "name": "KAAVYA SILKS — Flagship Couture & Ethnic Store",
+  "short_name": "KAAVYA",
+  "description": "3D Flagship Indian Silk Sarees, Wedding Pattu, Churidars, Kurtis, Designer Blouses & Luxury Ethnic E-Commerce.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF7F2",
+  "theme_color": "#5B1024",
+  "orientation": "portrait-primary"
+}

@@ -1,0 +1,422 @@
+/* ============================================================================
+   KAAVYA SILKS V13 · REAL-DEVICE ANDROID/DESKTOP PERFECTION LAYER
+   1. Eliminate Android Chrome Blue Tap Highlight Box Globally!
+   2. Circular Profile Photo Avatars Across Mobile Dock, Navbar & StoreTopNav
+   3. Luxury Wine & Gold Single-Line Checkout Stepper (Zero Green Pills, Zero Right Clip, Full Scrollable Jeep + All 3 Buttons!)
+   4. Zero-Halo Warm-Alabaster Pick a Silk Magazine Posters + Swipe Drag Cursor
+   5. Architectural Sculpted Brushed-Brass Arch Gallery Stand for Pure 24K Zari
+   ============================================================================ */
+
+/* ============================================================================
+   1. KILL ANDROID / iOS BLUE TAP HIGHLIGHT FLASH ON EVERY ELEMENT GLOBALLY!
+   ============================================================================ */
+*,
+*::before,
+*::after,
+button,
+a,
+input,
+select,
+textarea,
+[role="button"] {
+  -webkit-tap-highlight-color: transparent !important;
+  tap-highlight-color: transparent !important;
+}
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible) {
+  outline: none !important;
+}
+
+/* ============================================================================
+   2. CIRCULAR PROFILE PHOTO AVATARS (DESKTOP + MOBILE LIQUID DOCK!)
+   ============================================================================ */
+.mld-user-avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+  border: 1.5px solid #f5d88e;
+  display: block;
+}
+.v13-circle-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+.sn-avatar-mini.v13-circle-avatar {
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid rgba(91, 16, 36, 0.25);
+}
+
+/* ============================================================================
+   3. LUXURY SINGLE-LINE CHECKOUT STEPPER + ZERO RIGHT-EDGE CLIP + FULL JEEP FIT
+   ============================================================================ */
+.v13-chk-head {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  padding: 14px 28px !important;
+}
+.v13-chk-head-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+.v13-chk-stepper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 520px;
+}
+.v13-step-node {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px 5px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--border-soft);
+  background: #faf7f2;
+  color: var(--ink-muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.v13-step-node em {
+  font-style: normal;
+}
+.v13-step-num {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #e7ddd1;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  font-size: 10.5px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+/* Luxury Wine & Antique Gold ONLY (Zero Cheap Bright Green Pills!) */
+.v13-step-node.is-curr {
+  background: #5b1024;
+  border-color: #5b1024;
+  color: #ffffff;
+}
+.v13-step-node.is-curr .v13-step-num {
+  background: #f5d88e;
+  color: #240610;
+}
+.v13-step-node.is-done {
+  background: #fdf6eb;
+  border-color: rgba(198, 146, 46, 0.5);
+  color: #5b1024;
+}
+.v13-step-node.is-done .v13-step-num {
+  background: #5b1024;
+  color: #f5d88e;
+}
+.v13-step-line {
+  flex: 1;
+  height: 1.5px;
+  min-width: 14px;
+  background: #e7ddd1;
+}
+.v13-step-line.is-done {
+  background: #c6922e;
+}
+
+/* Fix Right-Edge Price Clipping (₹1,890 / −₹151 / FREE) on Mobile Checkout! */
+.v12-chk-two-col,
+.v12-chk-two-col > *,
+.v12-chk-left-col,
+.v12-chk-summary-col,
+.v12-chk-bill,
+.chk-coupon-strip {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+.chk-coupon-strip input {
+  min-width: 0 !important;
+  width: 100% !important;
+}
+.v12-chk-bill > div {
+  gap: 10px;
+  align-items: baseline;
+}
+.v12-chk-bill > div b,
+.v12-chk-bill > div strong {
+  flex-shrink: 0;
+  text-align: right;
+}
+
+/* Fix Confirmation Page: Top-Aligned Scroll so Jeep Highway & ALL 3 Buttons are 100% Visible! */
+.v12-full-success {
+  justify-content: flex-start !important;
+  min-height: auto !important;
+  padding-top: 22px !important;
+  padding-bottom: 56px !important;
+}
+.v13-conf-pill {
+  display: inline-block !important;
+  padding: 6px 14px !important;
+  border-radius: 999px !important;
+  background: #fdf6eb !important;
+  border: 1px solid rgba(198, 146, 46, 0.45) !important;
+  color: #5b1024 !important;
+  font-size: 10.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.1em !important;
+}
+.v12-check-badge {
+  background: linear-gradient(135deg, #5b1024, #8b1528) !important;
+  color: #f5d88e !important;
+  border: 2px solid #f5d88e !important;
+  box-shadow: 0 12px 26px rgba(91, 16, 36, 0.34) !important;
+}
+.v12-full-success .chk-success-actions {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  width: 100% !important;
+  max-width: 680px !important;
+  margin-top: 18px !important;
+}
+
+@media (max-width: 768px) {
+  .v13-chk-head {
+    padding: 10px 14px !important;
+    gap: 8px !important;
+  }
+  .v13-step-node {
+    padding: 4px 8px 4px 5px;
+    font-size: 10.5px;
+    gap: 4px;
+  }
+  .v13-step-num {
+    width: 18px;
+    height: 18px;
+    font-size: 9.5px;
+  }
+  .v12-full-success {
+    padding-top: 14px !important;
+    padding-bottom: 48px !important;
+  }
+  .v12-jeep-highway {
+    height: 92px !important;
+    margin-bottom: 14px !important;
+  }
+  .v12-full-success h2 {
+    font-size: 26px !important;
+    margin: 8px 0 6px !important;
+  }
+  .v12-full-success .chk-success-grid {
+    gap: 8px !important;
+    margin: 14px 0 !important;
+  }
+  .v12-full-success .chk-success-actions button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ============================================================================
+   4. ZERO-HALO WARM-ALABASTER "PICK A SILK" POSTERS + SWIPE GESTURE
+   ============================================================================ */
+.v13-swipe-stage {
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.v13-swipe-stage.is-dragging {
+  cursor: grabbing;
+}
+.v13-alabaster-poster {
+  background: #ffffff !important;
+  padding: 0 !important;
+  border: 1px solid rgba(91, 16, 36, 0.14) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  overflow: hidden !important;
+  box-shadow: 0 26px 56px rgba(42, 7, 18, 0.16) !important;
+}
+.v13-poster-head {
+  padding: 14px 16px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  text-align: left;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+.v13-poster-head small {
+  display: block;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.v13-poster-head h3 {
+  margin: 3px 0 0;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  line-height: 1.1;
+  color: #ffffff;
+}
+.v13-poster-num {
+  font-size: 11px;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.65);
+}
+.v13-poster-studio {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: radial-gradient(circle at 50% 45%, #ffffff 45%, #faf6ef 100%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 10px 10px 0;
+  overflow: hidden;
+}
+.v13-poster-watermark {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 94%;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: 38px;
+  line-height: 0.96;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: rgba(91, 16, 36, 0.065);
+  pointer-events: none;
+  z-index: 1;
+}
+.v13-poster-studio img {
+  position: relative;
+  z-index: 2;
+  height: 96%;
+  width: auto;
+  max-width: 92%;
+  object-fit: contain;
+  object-position: bottom center;
+  filter: drop-shadow(0 12px 16px rgba(42, 7, 18, 0.14));
+}
+.v13-poster-foot {
+  padding: 11px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+.v13-poster-foot span {
+  font-size: 10.5px;
+  color: rgba(255, 245, 232, 0.85);
+  text-align: left;
+}
+.v13-poster-foot strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13.5px;
+  color: #f5d88e;
+  white-space: nowrap;
+}
+
+/* ============================================================================
+   5. ARCHITECTURAL BRUSHED-BRASS ARCH GALLERY STAND ("PURE 24K ZARI")
+   ============================================================================ */
+.v13-arch-zari {
+  background: linear-gradient(180deg, #ffffff 0%, #faf6f0 100%);
+}
+.v13-brass-arch-rig {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 0 18px;
+}
+.v13-arch-halo {
+  position: absolute;
+  width: 440px;
+  height: 440px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--beam-tint, rgba(251, 212, 138, 0.35)) 0%, transparent 68%);
+  top: 46%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  transition: background 0.45s ease;
+}
+.v13-brass-arch-outer {
+  position: relative;
+  z-index: 2;
+  width: min(460px, 94%);
+  padding: 14px 14px 18px;
+  border-radius: 240px 240px 26px 26px;
+  background: linear-gradient(160deg, #f3dc9d 0%, #c6922e 38%, #8e6115 72%, #e6c675 100%);
+  box-shadow:
+    0 30px 64px rgba(42, 7, 18, 0.22),
+    inset 0 2px 3px rgba(255, 250, 230, 0.65);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.v13-arch-lamp-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  margin-bottom: 10px;
+  border-radius: 999px;
+  background: rgba(28, 6, 14, 0.88);
+  border: 1px solid rgba(245, 216, 142, 0.45);
+}
+.valh-bulb {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  box-shadow: 0 0 10px currentColor;
+}
+.valh-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #f5d88e;
+}
+.v13-arched-silk-window {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 4.4;
+  border-radius: 224px 224px 16px 16px;
+  overflow: hidden;
+  cursor: ew-resize;
+  background: #22060e;
+  box-shadow: inset 0 10px 28px rgba(15, 3, 7, 0.45);
+  transition: transform 0.22s ease-out;
+  will-change: transform;
+}
+.v13-arch-pedestal {
+  width: 82%;
+  height: 10px;
+  margin-top: 12px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(28, 6, 14, 0.48), transparent);
+}

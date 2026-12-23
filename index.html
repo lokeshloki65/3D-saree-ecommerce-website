@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#1A060C" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <title>KAAVYA SILKS · Flagship 3D Kanchipuram Couture & Ethnic E-Commerce</title>
+    <meta
+      name="description"
+      content="KAAVYA SILKS — Interactive 3D Kanchipuram Sarees, Wedding Pattu, Reception, Churidars, Kurtis, Blouses & Ethnic Boutique."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://checkout.razorpay.com/v1/checkout.js" async></script>
+    <style>
+      /* Instant Millisecond-0 Royal Burgundy Boot Screen (ZERO white flash on any Android/iOS!) */
+      html, body {
+        margin: 0;
+        padding: 0;
+        background-color: #1A060C;
+        overscroll-behavior-y: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      #kaavya-boot-splash {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        background: radial-gradient(circle at 50% 42%, #3a0d1d 0%, #1A060C 72%);
+        color: #f5d88e;
+        font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+      }
+      #kaavya-boot-splash .kb-ring {
+        width: 84px;
+        height: 84px;
+        border-radius: 50%;
+        border: 1.5px solid rgba(245, 216, 142, 0.24);
+        border-top-color: #f5d88e;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: kbSpin 1.3s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+      }
+      #kaavya-boot-splash .kb-title {
+        letter-spacing: 0.32em;
+        font-size: 20px;
+        font-weight: 700;
+        color: #fff6e6;
+        padding-left: 0.32em;
+      }
+      #kaavya-boot-splash .kb-sub {
+        letter-spacing: 0.22em;
+        font-size: 10px;
+        font-weight: 600;
+        color: rgba(245, 216, 142, 0.8);
+        padding-left: 0.22em;
+      }
+      @keyframes kbSpin {
+        to { transform: rotate(360deg); }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div id="kaavya-boot-splash" aria-hidden="true">
+        <div class="kb-ring">
+          <svg viewBox="0 0 36 24" width="38" height="25" fill="none" style="animation: none;">
+            <path d="M18 2C15 8 14 13 18 18C22 13 21 8 18 2ZM18 18C12 16 8 11 5 6C7 13 10 18 18 18ZM18 18C24 16 28 11 31 6C29 13 26 18 18 18Z" fill="#F5D88E" />
+            <circle cx="18" cy="21" r="1.8" fill="#FFF0C2" />
+          </svg>
+        </div>
+        <div class="kb-title">KAAVYA</div>
+        <div class="kb-sub">KANCHIPURAM · EST. 1968</div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

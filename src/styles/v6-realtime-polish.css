@@ -1,0 +1,532 @@
+/* ============================================================================
+   KAAVYA SILKS V6 · MASTER LAYER FIX, ZERO FACE CROPPING, UNIFIED SHOP NAV,
+   BIGGER SHOP OFFERS BANNER, AMAZON/FLIPKART PDP TYPOGRAPHY, LIVE UPI LOGOS,
+   AND MOBILE 3D ANTI-OVERLAP POLISH
+   ============================================================================ */
+
+/* ============================================================================
+   1. MASTER Z-INDEX HIERARCHY (Fixes Unclickable Cart, Mobile Nav & Toasts!)
+   ============================================================================ */
+.fullpage-overlay {
+  z-index: 400 !important;
+}
+.mobile-liquid-dock {
+  z-index: 750 !important;
+}
+.drawer-backdrop {
+  z-index: 810 !important;
+}
+.cart-drawer {
+  z-index: 820 !important;
+}
+.modal-glass-backdrop {
+  z-index: 860 !important;
+}
+.auth-fullscreen {
+  z-index: 890 !important;
+}
+.atelier-preloader {
+  z-index: 940 !important;
+}
+.atelier-toast {
+  z-index: 960 !important;
+}
+
+/* ============================================================================
+   2. UNIFIED STOREFRONT TOP NAVBAR (Shop / PDP / Orders / Profile)
+   ============================================================================ */
+.store-unified-bar {
+  background: rgba(255, 253, 249, 0.96) !important;
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(91, 16, 36, 0.1) !important;
+}
+.store-nav-inner {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+}
+.sn-left,
+.sn-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.sn-brand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(91, 16, 36, 0.14);
+  background: #2a0712;
+  color: #f5d88e;
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+.sn-brand-btn span {
+  font-family: var(--font-logo);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #fff8ef;
+}
+.sn-brand-btn:hover {
+  background: #4b0c1e;
+}
+.sn-search {
+  flex: 1 1 320px;
+  max-width: 520px;
+  min-width: 0;
+}
+.sn-center-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sn-link,
+.sn-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border-soft);
+  background: #ffffff;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+.sn-link:hover,
+.sn-pill-btn:hover {
+  border-color: rgba(91, 16, 36, 0.35);
+  color: var(--wine);
+}
+.sn-link.is-active,
+.sn-pill-btn.is-active {
+  background: var(--wine);
+  border-color: var(--wine);
+  color: #ffffff;
+}
+.sn-staff {
+  border-color: rgba(184, 135, 50, 0.45);
+  color: #7c2d12;
+  background: #fffbeb;
+}
+
+/* ============================================================================
+   3. BIGGER GRAND OFFERS BANNER INSIDE SHOP (/explore)
+   ============================================================================ */
+.offers-hub-section.is-shop-hero {
+  padding: 0 0 34px !important;
+  background: transparent !important;
+}
+.offers-shop-inner {
+  width: 100%;
+}
+.offer-banner-carousel.is-grand {
+  border-radius: 28px;
+}
+.obc-slide.is-grand {
+  min-height: 368px;
+  padding: 50px 56px 64px;
+}
+.obc-slide.is-grand .obc-content {
+  max-width: 680px;
+}
+.obc-slide.is-grand .obc-content h3 {
+  font-size: clamp(28px, 3.6vw, 46px);
+  line-height: 1.07;
+}
+.obc-slide.is-grand .obc-content p {
+  font-size: 16px;
+  line-height: 1.58;
+}
+
+/* ============================================================================
+   4. ZERO FACE / HEAD CROPPING ACROSS ALL PRODUCT CARDS, CART & 3D STAGES!
+   ============================================================================ */
+.ec-media {
+  height: 300px !important;
+  padding: 40px 12px 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden;
+}
+.ec-media img {
+  width: 100% !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  max-width: 100% !important;
+  object-fit: contain !important;
+  object-position: top center !important;
+}
+.cd-item img,
+.chk-item-row img,
+.foc-item-btn img,
+.ep-mini-card img,
+.at-prod-cell img,
+.pdp-var-chip img,
+.pdp-thumb-btn img,
+.pdp-img-contain,
+.sdb-img-box img,
+.arch-frame img,
+.cs-img-wrap img,
+.bridal-float-figure img {
+  object-fit: contain !important;
+  object-position: top center !important;
+}
+.cd-item img {
+  width: 64px !important;
+  height: 84px !important;
+  padding: 4px;
+  border-radius: 10px;
+  background: #faf7f2;
+}
+.chk-item-row img {
+  width: 58px !important;
+  height: 76px !important;
+  padding: 3px;
+  border-radius: 10px;
+  background: #faf7f2;
+}
+.foc-item-btn img {
+  width: 58px !important;
+  height: 76px !important;
+  padding: 3px;
+  border-radius: 10px;
+  background: #faf7f2;
+}
+.ep-mini-card img {
+  width: 56px !important;
+  height: 74px !important;
+  padding: 2px;
+}
+.poster-img-wrap {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  padding: 6px 0 !important;
+}
+.poster-img-wrap img {
+  height: 100% !important;
+  max-height: 270px !important;
+  width: auto !important;
+  max-width: 100% !important;
+  object-fit: contain !important;
+  object-position: top center !important;
+}
+
+/* ============================================================================
+   5. AMAZON / FLIPKART CLEAN PDP TYPOGRAPHY & SCANNABLE RIGHT COLUMN
+   ============================================================================ */
+.pdp-clean-grid {
+  gap: 40px !important;
+}
+.pdp-amazon-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.pdp-brand-crumb {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--wine);
+}
+.pdp-clean-h1 {
+  font-family: var(--font-serif) !important;
+  font-size: clamp(26px, 2.8vw, 36px) !important;
+  font-weight: 800 !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.025em !important;
+  margin-top: 2px !important;
+}
+.pdp-clean-meta {
+  font-size: 14px !important;
+  margin-top: 0 !important;
+}
+.pdp-price-card {
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid var(--border-soft);
+}
+.pdp-price-card .pdp-price-bar {
+  margin-top: 0 !important;
+}
+.pdp-price-card .pdp-price-bar strong {
+  font-size: 34px !important;
+  font-weight: 800 !important;
+}
+.pdp-price-card .pdp-price-bar del {
+  font-size: 17px !important;
+}
+.pdp-price-card .pdp-tax-note {
+  margin-top: 6px !important;
+  font-size: 13px !important;
+  font-weight: 600;
+  color: #065f46 !important;
+}
+.pdp-clean-desc {
+  font-size: 15px !important;
+  line-height: 1.65 !important;
+  color: #3d3135 !important;
+  margin-top: 0 !important;
+}
+.pdp-clean-options {
+  margin-top: 0 !important;
+}
+.pdp-clean-toggles {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pdp-clean-ctas {
+  margin-top: 4px !important;
+}
+.pdp-clean-ctas button {
+  padding: 15px 22px !important;
+  font-size: 15px !important;
+}
+.pdp-highlights-box {
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid var(--border-soft);
+}
+.pdp-highlights-box h4 {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+.pdp-highlights-box ul {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #3d3135;
+}
+.pdp-accordion {
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid var(--border-soft);
+  overflow: hidden;
+}
+.pdp-acc-trigger {
+  width: 100%;
+  padding: 15px 18px;
+  background: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--ink);
+  cursor: pointer;
+}
+.pdp-acc-body {
+  padding: 0 18px 18px;
+  border-top: 1px solid var(--border-soft);
+}
+
+/* ============================================================================
+   6. OFFICIAL UPI BRAND LOGO TILES & RAZORPAY LIVE BANNER
+   ============================================================================ */
+.rzp-wordmark-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-serif);
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+}
+.rzp-live-qr-banner {
+  padding: 16px;
+  border-radius: 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.rlqb-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  color: #0f172a;
+}
+.rlqb-live-dot {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #047857;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+.rzp-live-qr-banner p {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #334155;
+}
+.rzp-official-logos-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.upi-logo-tile {
+  padding: 10px 8px;
+  border-radius: 12px;
+  border: 1.5px solid #e2e8f0;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.upi-logo-tile:hover {
+  border-color: #94a3b8;
+}
+.upi-logo-tile.active {
+  border-color: #5b1024;
+  background: #fff8f5;
+  box-shadow: 0 6px 16px rgba(91, 16, 36, 0.12);
+}
+.upi-brand-svg {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #0f172a;
+}
+.card-net-badge {
+  padding: 8px 6px;
+  border-radius: 10px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+}
+.card-net-badge.visa { color: #1a1f71; }
+.card-net-badge.mc { color: #eb001b; }
+.card-net-badge.rupay { color: #097939; }
+.card-net-badge.amex { color: #006fcf; }
+
+/* ============================================================================
+   7. MOBILE 3D ANTI-OVERLAP, CONTROLLED SCROLL & PERSISTENT DOCK SPACING
+   ============================================================================ */
+@media (max-width: 1024px) {
+  .sn-hide-md {
+    display: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Controlled 3D Curtain Runway Height on Mobile (No giant empty scrolling!) */
+  .curtain-runway {
+    height: 185vh !important;
+  }
+
+  /* Prevent Pick-a-Silk 3D cards from colliding with controls below on mobile */
+  .fan-stage {
+    height: 392px !important;
+    overflow: hidden !important;
+    margin-bottom: 10px !important;
+  }
+  .poster-card {
+    width: 218px !important;
+    height: 326px !important;
+    padding: 13px !important;
+  }
+  .poster-img-wrap img {
+    max-height: 204px !important;
+  }
+
+  /* Prevent 3D Muse Orbit from overflowing headings or bottom text on mobile */
+  .velvet-wall-section {
+    padding: 94px 0 96px !important;
+  }
+  .cylinder-viewport {
+    height: 356px !important;
+    margin-top: 26px !important;
+    overflow: hidden !important;
+    --cyl-radius: 185px !important;
+  }
+  .cylinder-silhouette {
+    width: 158px !important;
+  }
+  .cs-img-wrap {
+    height: 235px !important;
+  }
+
+  /* Prevent Bridal Float Figures from colliding with Quick Bar on mobile */
+  .bridal-frameless-stage {
+    height: 378px !important;
+    overflow: hidden !important;
+  }
+  .bridal-float-figure {
+    width: 176px !important;
+    height: 344px !important;
+  }
+  .bridal-float-figure img {
+    height: 242px !important;
+  }
+
+  /* Keep fullpage content cleanly above the persistent Mobile Liquid Dock! */
+  .fp-container {
+    padding-bottom: 112px !important;
+  }
+
+  /* Crisp non-cropped card images on mobile */
+  .ec-media {
+    height: 216px !important;
+    padding: 34px 8px 8px !important;
+  }
+  .obc-slide.is-grand {
+    min-height: 280px !important;
+    padding: 28px 22px 62px !important;
+  }
+  .sn-center-links,
+  .sn-hide-sm {
+    display: none !important;
+  }
+  .rzp-official-logos-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .sn-hide-xs {
+    display: none !important;
+  }
+  .sn-brand-btn span {
+    font-size: 13.5px;
+    letter-spacing: 0.14em;
+  }
+}

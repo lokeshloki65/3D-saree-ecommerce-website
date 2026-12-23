@@ -1,0 +1,26 @@
+# Dependencies & Build
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Android native folder lives in the separate Mobile App repo (3D-saree-ecommerce-App)
+android/
+
+# Environment & Secrets (NEVER commit live keys, keystores, or service accounts!)
+.env
+.env.*
+!.env.example
+*firebase-adminsdk*.json
+serviceAccountKey.json
+razorpay-keys.env
+*.jks
+*.keystore
+*.pem
+*.key
+
+# Editor & OS
+.DS_Store
+Thumbs.db
+.vscode/
+*.log

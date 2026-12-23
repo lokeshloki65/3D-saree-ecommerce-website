@@ -1,0 +1,907 @@
+rules_version = '2';
+
+// ============================================================================
+// KAAVYA SILKS · CLOUD FIRESTORE SECURITY RULES
+// Project: d-website-1a894
+// ============================================================================
+//
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Collection: users
+// Document ID: {uid} (Firebase Auth UID)
+// Access: Private PII — readable only by owner or Admin/Super Admin.
+// Fields:
+//   - uid: string (optional, immutable, must equal {uid})
+//   - name: string (required, 1..100 chars)
+//   - email: string (required, valid email, <= 120 chars; owner or Super Admin editable if valid email; never used for RBAC)
+//   - role: string (required, enum: 'super_admin' | 'admin' | 'courier' | 'delivery' | 'user';
+//                   self-create restricted to 'user' unless bootstrap admin/super_admin;
+//                   only Super Admin may modify on update)
+//   - status: string (optional, enum: 'active' | 'paused' | 'suspended' | 'Active' | 'Paused' | 'On Duty';
+//                     only Super Admin may modify on update)
+//   - secretCode: string (optional, <= 12 chars; staff portal PIN — only Super Admin may set/modify)
+//   - staffId: string (optional, <= 64 chars; internal staff identifier — only Super Admin may set/modify)
+//   - phone: string (optional, <= 30 chars)
+//   - avatarUrl: string (optional, empty or valid https/http/media URL, <= 2048 chars)
+//   - verified: bool (optional)
+//   - addresses: list<map> (optional, <= 20 validated delivery addresses)
+//   - wishlistIds: list<string> (optional, <= 100 product IDs)
+//   - bag: list<map> (optional, <= 50 validated line items; owner or Super Admin resettable)
+//   - historyIds: list<string> (optional, <= 30 product IDs)
+//   - joinedAt, createdAt (immutable), updatedAt, lastLoginAt: timestamp | string (optional, <= 64 chars)
+//
+// Collection: orders
+// Document ID: {orderId} (e.g., KAV-2026-4812)
+// Access: Readable by order owner or Courier/Delivery/Admin/Super Admin staff.
+// Fields:
+//   - id: string (optional, immutable, must equal {orderId}, <= 120 chars)
+//   - userId: string (required, immutable, must equal creator's request.auth.uid)
+//   - userEmail: string (optional, immutable, valid email, <= 120 chars)
+//   - userName: string (optional, immutable, <= 100 chars)
+//   - status: string (required, enum: 'active' | 'cancelled' | 'delivered'; 'active' on create)
+//   - statusStage: int (required, 0..4; 0 on create; non-decreasing for courier/delivery staff)
+//   - total: number (required, immutable, 0..50000000)
+//   - subtotal, discount: number (optional, immutable, 0..50000000)
+//   - couponCode: string (optional, immutable, <= 40 chars)
+//   - items: list<map> (required, immutable, 1..50 validated line items)
+//   - address: map (required, immutable, validated delivery address)
+//   - paymentId: string (optional, immutable, <= 120 chars)
+//   - paymentMethod: string (required, immutable, 1..120 chars)
+//   - courierPartner, deliveryAgent: string (optional, <= 120 chars; staff-mutable)
+//   - deliveryZone: string (optional, <= 100 chars; allowed on create & staff-mutable)
+//   - awbNumber: string (optional, <= 80 chars; staff-mutable)
+//   - deliveryOtp: string (optional, immutable, <= 12 chars)
+//   - deliveredAt: timestamp | string (optional; staff-mutable)
+//   - eta: string (optional, <= 200 chars; staff-mutable)
+//   - adminMessage: string (optional, <= 500 chars; staff-mutable, empty on create)
+//   - trackingLogs: list<map> (optional, <= 30 entries of {hub, note, time}; staff-mutable)
+//   - returnStatus: string (optional, enum: '' | 'Requested' | 'Approved' | 'Pickup Scheduled' | 'Refunded' | 'Rejected')
+//   - returnReason: string (optional, <= 300 chars)
+//   - cancelReason: string (optional, <= 300 chars)
+//   - cancelledAt, updatedAt: timestamp | string (optional)
+//   - createdAt: timestamp | string (optional, immutable)
+//   - createdAtMs: int (optional, immutable, 0..9999999999999)
+//
+// Collection: transactions
+// Document ID: {txnId} (e.g., pay_Rzp...)
+// Access: Immutable financial ledger (delete ALWAYS false). Readable by owner or Admin/Super Admin.
+// Fields:
+//   - id, userId, userEmail, orderId, customer, method, amount, currency, timestamp, createdAt, createdAtMs (immutable)
+//   - status: 'Captured' | 'Failed' | 'Refunded' | 'Pending' (cannot create as 'Refunded'; Admin update only)
+//   - settledToBank: bool (optional; must be false on create; Admin-mutable on Captured txns)
+//   - settlementStatus: string (optional, <= 200 chars; allowed on create & Admin update)
+//   - reason, refundedAt, refundedBy, updatedAt
+//
+// Collection: products
+// Document ID: {productId}
+// Access: Public storefront read (no PII). Admin CRUD.
+//         Authenticated customers may ONLY decrement integer `stock` by 1..10 units during checkout.
+//
+// Collection: stock
+// Document ID: {productId}
+// Access: Public live SKU stock read (no PII). Admin CRUD.
+//         Authenticated customers may ONLY decrement integer `quantity` by 1..10 units during checkout.
+//
+// Collection: banners, offers, storeConfig
+// Access: Public storefront read (no PII). Admin/Super Admin write.
+//
+// Collection: reviews
+// Document ID: {reviewId}
+// Access: Public read (strictly no PII). Authenticated create (rating 1..5, optional photoUrl), Author or Admin update/delete.
+//
+// Collection: team
+// Document ID: {memberId}
+// Access: Staff read (Delivery/Admin/Super Admin). Super Admin write only.
+//
+// Collection: staff_issues
+// Document ID: {issueId}
+// Access: Internal staff alerts & replies — readable by Delivery/Courier/Admin/Super Admin only (no customer access).
+//         Create by Delivery+ (senderUid == auth.uid, status == 'open', empty adminReply/resolution).
+//         Update by Admin/Super Admin only (immutable sender/audit fields). Delete by Super Admin only.
+// Fields:
+//   - id: string (optional, immutable, must equal {issueId}, <= 120 chars)
+//   - senderUid: string (required, immutable, 1..128 chars, must equal request.auth.uid on create)
+//   - senderName: string (required, 1..100 chars)
+//   - senderEmail: string (optional, immutable, empty or valid email <= 120 chars)
+//   - senderRole: string (required, immutable, enum: 'super_admin' | 'admin' | 'courier' | 'delivery')
+//   - orderId: string (optional, <= 120 chars)
+//   - category: string (required, 1..80 chars)
+//   - priority: string (optional, enum: 'normal' | 'urgent' | 'high')
+//   - message: string (required, 1..1000 chars)
+//   - status: string (required, enum: 'open' | 'acknowledged' | 'resolved'; 'open' on create)
+//   - adminReply: string (optional, <= 1000 chars; empty on create)
+//   - resolvedBy: string (optional, <= 128 chars; empty on create)
+//   - resolvedAt: timestamp | string (optional; empty/absent on create)
+//   - createdAt: timestamp | string (optional, immutable)
+//   - createdAtMs: int (optional, immutable, 0..9999999999999)
+//   - updatedAt: timestamp | string (optional)
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Authentication & Role-Based Access Control (RBAC) Helpers
+    // ===============================================================
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAuthenticated() {
+      return isSignedIn();
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isDocOwner() {
+      return isSignedIn() && request.auth.uid == resource.data.userId;
+    }
+
+    // Verified email check prevents unverified account pre-registration hijacking
+    function hasVerifiedEmail(emailAddr) {
+      return isSignedIn() &&
+             request.auth.token.get('email', '') == emailAddr &&
+             request.auth.token.get('email_verified', false) == true;
+    }
+
+    // Bootstrap Super Admin: exact immutable UID or verified primary super admin email
+    function isBootstrapSuperAdmin() {
+      return isSignedIn() && (
+        request.auth.uid == 'FBjColSk59WWjpVFc7AGs1Vmkxk1' ||
+        hasVerifiedEmail('lokesh152005@gmail.com')
+      );
+    }
+
+    // Bootstrap Admin: verified secondary admin email
+    function isBootstrapAdmin() {
+      return hasVerifiedEmail('lokeshm0515@gmail.com');
+    }
+
+    function activeDocRole(u) {
+      return (u.get('role', '') in ['super_admin', 'admin', 'courier', 'delivery', 'user'] &&
+              !(u.get('status', 'active') in ['suspended', 'paused', 'Paused', 'disabled', 'blocked']))
+             ? u.role
+             : '';
+    }
+
+    // Single-pass role resolution (guarded by exists() so brand-new users never error)
+    function currentRole() {
+      return !isSignedIn() ? '' :
+             isBootstrapSuperAdmin() ? 'super_admin' :
+             isBootstrapAdmin() ? 'admin' :
+             (request.auth.token.get('role', '') in ['super_admin', 'admin', 'courier', 'delivery'])
+               ? request.auth.token.role :
+             (exists(/databases/$(database)/documents/users/$(request.auth.uid))
+               ? activeDocRole(get(/databases/$(database)/documents/users/$(request.auth.uid)).data)
+               : '');
+    }
+
+    function isSuperAdmin() {
+      return currentRole() == 'super_admin';
+    }
+
+    // Admin includes Super Admin
+    function isAdmin() {
+      return currentRole() in ['super_admin', 'admin'];
+    }
+
+    // Delivery includes Courier, Admin & Super Admin
+    function isDelivery() {
+      return currentRole() in ['super_admin', 'admin', 'courier', 'delivery'];
+    }
+
+    // ===============================================================
+    // Common Schema, Ownership & Validation Helpers (CEL-Budget Lean)
+    // ===============================================================
+
+    function uidUnchanged() {
+      return request.resource.data.get('uid', request.auth.uid) == request.auth.uid;
+    }
+
+    function uidNotModified() {
+      return !('uid' in resource.data) ||
+             request.resource.data.get('uid', '') == resource.data.uid;
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function okStr(v, max) {
+      return v is string && v.size() <= max;
+    }
+
+    function reqStr(v, max) {
+      return v is string && v.size() > 0 && v.size() <= max;
+    }
+
+    function okNum(v, max) {
+      return v is number && v >= 0 && v <= max;
+    }
+
+    function okInt(v, max) {
+      return v is int && v >= 0 && v <= max;
+    }
+
+    function isValidEmail(email) {
+      return email is string &&
+             email.size() >= 5 &&
+             email.size() <= 120 &&
+             email.matches("^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    function isValidUrl(url) {
+      return url is string &&
+             url.size() >= 8 &&
+             url.size() <= 2048 &&
+             (url.matches("^https://.*") || url.matches("^http://.*"));
+    }
+
+    // Accepts HTTPS/HTTP URLs (e.g. Cloudinary) or safe local /media/ paths (blocks '..' traversal)
+    function isValidMediaUrl(url) {
+      return url is string &&
+             url.size() >= 8 &&
+             url.size() <= 2048 &&
+             (url.matches("^https://.*") ||
+              url.matches("^http://.*") ||
+              (url.matches("^/media/[a-zA-Z0-9._/\\-]+$") && !url.matches(".*\\.\\..*")));
+    }
+
+    function isRecent(time) {
+      return time is timestamp &&
+             time > request.time - duration.value(5, 'm') &&
+             time <= request.time + duration.value(1, 'm');
+    }
+
+    function isValidDate(val) {
+      return val is timestamp || (val is string && val.size() <= 64);
+    }
+
+    function isValidCreateDate(val) {
+      return (val is timestamp && (val == request.time || isRecent(val))) ||
+             (val is string && val.size() > 0 && val.size() <= 64);
+    }
+
+    function isValidAddress(a) {
+      return a is map &&
+             a.keys().hasOnly([
+               'id', 'label', 'fullName', 'phone', 'line1', 'line2',
+               'landmark', 'city', 'state', 'pincode', 'isDefault'
+             ]) &&
+             reqStr(a.fullName, 100) &&
+             reqStr(a.line1, 300) &&
+             reqStr(a.city, 80) &&
+             a.pincode is string && a.pincode.size() >= 4 && a.pincode.size() <= 12 &&
+             (a.get('id', '') + a.get('label', '') + a.get('phone', '') +
+              a.get('line2', '') + a.get('landmark', '') + a.get('state', '')).size() <= 600 &&
+             a.get('isDefault', false) is bool;
+    }
+
+    function isValidLineItem(it) {
+      return it is map &&
+             it.keys().hasOnly([
+               'id', 'productId', 'name', 'price', 'qty', 'img', 'tag',
+               'blouseSize', 'fallPico', 'short', 'sku', 'category', 'size', 'color'
+             ]) &&
+             reqStr(it.name, 200) &&
+             okNum(it.price, 10000000) &&
+             it.qty is int && it.qty >= 1 && it.qty <= 50 &&
+             okStr(it.get('img', ''), 2048) &&
+             (it.get('id', '') + it.get('productId', '') + it.get('tag', '') +
+              it.get('blouseSize', '') + it.get('short', '') + it.get('sku', '') +
+              it.get('category', '') + it.get('size', '') + it.get('color', '')).size() <= 800 &&
+             it.get('fallPico', false) is bool;
+    }
+
+    function isValidTrackingLog(e) {
+      return e is map &&
+             e.keys().size() == 3 &&
+             e.keys().hasOnly(['hub', 'note', 'time']) &&
+             (e.hub + e.note + e.time).size() <= 400;
+    }
+
+    function isValidTrackingLogs(logs) {
+      return logs is list &&
+             logs.size() <= 30 &&
+             (logs.size() == 0 || isValidTrackingLog(logs[logs.size() - 1]));
+    }
+
+    // ===============================================================
+    // Domain Validators (Called in BOTH create and update rules!)
+    // ===============================================================
+
+    function isValidUser(d, uid) {
+      return d.keys().hasAll(['name', 'email', 'role']) &&
+             d.keys().hasOnly([
+               'uid', 'name', 'email', 'phone', 'avatarUrl', 'role', 'status',
+               'secretCode', 'staffId', 'verified', 'addresses', 'wishlistIds',
+               'bag', 'historyIds', 'joinedAt', 'createdAt', 'updatedAt', 'lastLoginAt'
+             ]) &&
+             d.get('uid', uid) == uid &&
+             reqStr(d.name, 100) &&
+             isValidEmail(d.email) &&
+             d.role in ['super_admin', 'admin', 'courier', 'delivery', 'user'] &&
+             d.get('status', 'active') in ['active', 'paused', 'suspended', 'Active', 'Paused', 'On Duty'] &&
+             okStr(d.get('secretCode', ''), 12) &&
+             okStr(d.get('staffId', ''), 64) &&
+             okStr(d.get('phone', ''), 30) &&
+             (d.get('avatarUrl', '') == '' || isValidMediaUrl(d.avatarUrl)) &&
+             d.get('verified', false) is bool &&
+             (d.get('addresses', []) is list && d.get('addresses', []).size() <= 20 &&
+              (d.get('addresses', []).size() == 0 || isValidAddress(d.addresses[0]))) &&
+             (d.get('wishlistIds', []) is list && d.get('wishlistIds', []).size() <= 100 &&
+              (d.get('wishlistIds', []).size() == 0 || okStr(d.wishlistIds[0], 120))) &&
+             (d.get('bag', []) is list && d.get('bag', []).size() <= 50 &&
+              (d.get('bag', []).size() == 0 || isValidLineItem(d.bag[0]))) &&
+             (d.get('historyIds', []) is list && d.get('historyIds', []).size() <= 30 &&
+              (d.get('historyIds', []).size() == 0 || okStr(d.historyIds[0], 120))) &&
+             isValidDate(d.get('joinedAt', '')) &&
+             isValidDate(d.get('createdAt', '')) &&
+             isValidDate(d.get('updatedAt', '')) &&
+             isValidDate(d.get('lastLoginAt', ''));
+    }
+
+    function isValidOrder(d, orderId) {
+      return d.keys().hasOnly([
+               'id', 'userId', 'userEmail', 'userName', 'status', 'statusStage',
+               'total', 'subtotal', 'discount', 'couponCode', 'items', 'address',
+               'paymentId', 'paymentMethod', 'courierPartner', 'awbNumber',
+               'deliveryAgent', 'deliveryZone', 'deliveryOtp', 'deliveredAt', 'eta',
+               'adminMessage', 'trackingLogs', 'returnStatus', 'returnReason',
+               'cancelReason', 'cancelledAt', 'createdAt', 'createdAtMs', 'updatedAt'
+             ]) &&
+             d.get('id', orderId) == orderId &&
+             reqStr(d.userId, 128) &&
+             (!('userEmail' in d) || d.userEmail == '' || isValidEmail(d.userEmail)) &&
+             d.status in ['active', 'cancelled', 'delivered'] &&
+             d.statusStage is int && d.statusStage >= 0 && d.statusStage <= 4 &&
+             okNum(d.total, 50000000) &&
+             okNum(d.get('subtotal', 0), 50000000) &&
+             okNum(d.get('discount', 0), 50000000) &&
+             d.items is list && d.items.size() >= 1 && d.items.size() <= 50 &&
+             d.address is map &&
+             reqStr(d.paymentMethod, 120) &&
+             (d.get('userName', '') + d.get('couponCode', '') + d.get('paymentId', '') +
+              d.get('courierPartner', '') + d.get('awbNumber', '') + d.get('deliveryAgent', '') +
+              d.get('deliveryOtp', '') + d.get('eta', '')).size() <= 800 &&
+             okStr(d.get('deliveryZone', ''), 100) &&
+             okStr(d.get('adminMessage', ''), 500) &&
+             (!('trackingLogs' in d) || isValidTrackingLogs(d.trackingLogs)) &&
+             d.get('returnStatus', '') in ['', 'Requested', 'Approved', 'Pickup Scheduled', 'Refunded', 'Rejected'] &&
+             okStr(d.get('returnReason', ''), 300) &&
+             okStr(d.get('cancelReason', ''), 300) &&
+             (!('deliveredAt' in d) || isValidDate(d.deliveredAt)) &&
+             (!('cancelledAt' in d) || isValidDate(d.cancelledAt)) &&
+             (!('createdAt' in d) || isValidDate(d.createdAt)) &&
+             (!('createdAtMs' in d) || okInt(d.createdAtMs, 9999999999999)) &&
+             (!('updatedAt' in d) || isValidDate(d.updatedAt));
+    }
+
+    function isValidTransaction(d, txnId) {
+      return d.keys().hasAll(['userId', 'orderId', 'customer', 'method', 'amount', 'status']) &&
+             d.keys().hasOnly([
+               'id', 'userId', 'userEmail', 'orderId', 'customer', 'method',
+               'amount', 'currency', 'status', 'settledToBank', 'settlementStatus',
+               'reason', 'timestamp', 'createdAt', 'createdAtMs', 'updatedAt',
+               'refundedAt', 'refundedBy'
+             ]) &&
+             d.get('id', txnId) == txnId &&
+             reqStr(d.userId, 128) &&
+             (d.get('userEmail', '') == '' || isValidEmail(d.userEmail)) &&
+             reqStr(d.orderId, 120) &&
+             reqStr(d.customer, 100) &&
+             reqStr(d.method, 120) &&
+             okNum(d.amount, 50000000) &&
+             okStr(d.get('currency', 'INR'), 10) &&
+             d.status in ['Captured', 'Failed', 'Refunded', 'Pending'] &&
+             d.get('settledToBank', false) is bool &&
+             okStr(d.get('settlementStatus', ''), 200) &&
+             okStr(d.get('reason', ''), 300) &&
+             okStr(d.get('timestamp', ''), 64) &&
+             isValidDate(d.get('createdAt', '')) &&
+             okInt(d.get('createdAtMs', 0), 9999999999999) &&
+             isValidDate(d.get('updatedAt', '')) &&
+             isValidDate(d.get('refundedAt', '')) &&
+             okStr(d.get('refundedBy', ''), 128);
+    }
+
+    function isValidProduct(d, productId) {
+      return d.keys().hasAll(['name', 'category', 'price', 'img']) &&
+             d.keys().hasOnly([
+               'id', 'slug', 'sku', 'variantGroup', 'name', 'short', 'category',
+               'occasion', 'region', 'weave', 'hours', 'zari', 'blouse', 'blousePrice',
+               'price', 'mrp', 'priceStr', 'superDeal', 'active', 'rating', 'reviews',
+               'silkMark', 'accent', 'swatch', 'colorFamily', 'img', 'hangerImg',
+               'blouseImg', 'note', 'defaultStock', 'stock', 'createdAt', 'updatedAt', 'createdBy'
+             ]) &&
+             d.get('id', productId) == productId &&
+             reqStr(d.name, 160) &&
+             reqStr(d.category, 80) &&
+             okNum(d.price, 10000000) &&
+             isValidMediaUrl(d.img) &&
+             (d.get('slug', '') + d.get('sku', '') + d.get('variantGroup', '') +
+              d.get('short', '') + d.get('occasion', '') + d.get('region', '') +
+              d.get('weave', '') + d.get('hours', '') + d.get('zari', '') +
+              d.get('blouse', '') + d.get('priceStr', '') + d.get('silkMark', '') +
+              d.get('accent', '') + d.get('swatch', '') + d.get('colorFamily', '') +
+              d.get('createdBy', '')).size() <= 1400 &&
+             okNum(d.get('blousePrice', 0), 10000000) &&
+             okNum(d.get('mrp', 0), 10000000) &&
+             d.get('superDeal', false) is bool &&
+             d.get('active', true) is bool &&
+             okNum(d.get('rating', 5), 5) &&
+             okInt(d.get('reviews', 0), 1000000) &&
+             (d.get('hangerImg', '') == '' || isValidMediaUrl(d.hangerImg)) &&
+             (d.get('blouseImg', '') == '' || isValidMediaUrl(d.blouseImg)) &&
+             okStr(d.get('note', ''), 1500) &&
+             okInt(d.get('defaultStock', 0), 100000) &&
+             okInt(d.get('stock', 0), 100000) &&
+             isValidDate(d.get('createdAt', '')) &&
+             isValidDate(d.get('updatedAt', ''));
+    }
+
+    function isValidStockEntry(d, productId) {
+      return d.keys().hasAll(['quantity']) &&
+             d.keys().hasOnly(['productId', 'quantity', 'updatedAt']) &&
+             d.get('productId', productId) == productId &&
+             okInt(d.quantity, 100000) &&
+             isValidDate(d.get('updatedAt', ''));
+    }
+
+    function isValidBanner(d, bannerId) {
+      return d.keys().hasAll(['title', 'active']) &&
+             d.keys().hasOnly([
+               'id', 'badge', 'title', 'subtitle', 'cta', 'filterOccasion',
+               'filterCategory', 'accent', 'bgImg', 'active', 'priority',
+               'createdAt', 'updatedAt'
+             ]) &&
+             d.get('id', bannerId) == bannerId &&
+             okStr(d.get('badge', ''), 80) &&
+             reqStr(d.title, 160) &&
+             okStr(d.get('subtitle', ''), 400) &&
+             okStr(d.get('cta', ''), 60) &&
+             okStr(d.get('filterOccasion', ''), 80) &&
+             okStr(d.get('filterCategory', ''), 80) &&
+             okStr(d.get('accent', ''), 30) &&
+             (d.get('bgImg', '') == '' || isValidMediaUrl(d.bgImg)) &&
+             d.active is bool &&
+             okInt(d.get('priority', 0), 1000) &&
+             isValidDate(d.get('createdAt', '')) &&
+             isValidDate(d.get('updatedAt', ''));
+    }
+
+    function isValidOffer(d, offerId) {
+      return d.keys().hasAll(['offerPrice']) &&
+             d.keys().hasOnly([
+               'id', 'productId', 'offerPrice', 'mrp', 'discountPct', 'superDeal',
+               'active', 'label', 'badge', 'startsAt', 'endsAt', 'createdAt', 'updatedAt'
+             ]) &&
+             d.get('id', offerId) == offerId &&
+             okStr(d.get('productId', ''), 120) &&
+             okNum(d.offerPrice, 10000000) &&
+             okNum(d.get('mrp', 0), 10000000) &&
+             okNum(d.get('discountPct', 0), 100) &&
+             d.get('superDeal', false) is bool &&
+             d.get('active', true) is bool &&
+             okStr(d.get('label', ''), 80) &&
+             okStr(d.get('badge', ''), 80) &&
+             isValidDate(d.get('startsAt', '')) &&
+             isValidDate(d.get('endsAt', '')) &&
+             isValidDate(d.get('createdAt', '')) &&
+             isValidDate(d.get('updatedAt', ''));
+    }
+
+    function isValidStoreConfig(d) {
+      return d is map &&
+             d.keys().size() >= 1 &&
+             d.keys().size() <= 500 &&
+             isValidDate(d.get('updatedAt', '')) &&
+             okStr(d.get('updatedBy', ''), 128);
+    }
+
+    function isValidReview(d, reviewId) {
+      return d.keys().hasAll(['productId', 'userId', 'author', 'rating', 'title', 'body']) &&
+             d.keys().hasOnly([
+               'id', 'productId', 'userId', 'author', 'city', 'rating',
+               'date', 'title', 'body', 'photoUrl', 'verified', 'helpful', 'tags',
+               'createdAt', 'updatedAt'
+             ]) &&
+             d.get('id', reviewId) == reviewId &&
+             reqStr(d.productId, 120) &&
+             reqStr(d.userId, 128) &&
+             reqStr(d.author, 80) &&
+             okStr(d.get('city', ''), 80) &&
+             d.rating is int && d.rating >= 1 && d.rating <= 5 &&
+             okStr(d.get('date', ''), 40) &&
+             reqStr(d.title, 140) &&
+             reqStr(d.body, 1500) &&
+             (d.get('photoUrl', '') == '' || isValidMediaUrl(d.photoUrl)) &&
+             d.get('verified', false) is bool &&
+             okInt(d.get('helpful', 0), 100000) &&
+             (d.get('tags', []) is list && d.get('tags', []).size() <= 8 &&
+              (d.get('tags', []).size() == 0 || okStr(d.tags[0], 40))) &&
+             isValidDate(d.get('createdAt', '')) &&
+             isValidDate(d.get('updatedAt', ''));
+    }
+
+    function isValidTeamMember(d, memberId) {
+      return d.keys().hasAll(['name', 'role', 'email', 'status']) &&
+             d.keys().hasOnly([
+               'id', 'uid', 'name', 'role', 'email', 'phone',
+               'access', 'status', 'createdAt', 'updatedAt'
+             ]) &&
+             d.get('id', memberId) == memberId &&
+             okStr(d.get('uid', ''), 128) &&
+             reqStr(d.name, 100) &&
+             d.role in [
+               'Super Admin', 'Store Admin', 'Courier Lead', 'Delivery Boy',
+               'super_admin', 'admin', 'courier', 'delivery'
+             ] &&
+             isValidEmail(d.email) &&
+             okStr(d.get('phone', ''), 30) &&
+             okStr(d.get('access', ''), 250) &&
+             d.status in ['Active', 'On Duty', 'Paused', 'active', 'paused', 'suspended'] &&
+             isValidDate(d.get('createdAt', '')) &&
+             isValidDate(d.get('updatedAt', ''));
+    }
+
+    function isValidStaffIssue(d, issueId) {
+      return d.keys().hasAll(['senderUid', 'senderName', 'senderRole', 'category', 'message', 'status']) &&
+             d.keys().hasOnly([
+               'id', 'senderUid', 'senderName', 'senderEmail', 'senderRole',
+               'orderId', 'category', 'priority', 'message', 'status',
+               'adminReply', 'resolvedBy', 'resolvedAt',
+               'createdAt', 'createdAtMs', 'updatedAt'
+             ]) &&
+             (!('id' in d) || (d.id == issueId && okStr(d.id, 120))) &&
+             reqStr(d.senderUid, 128) &&
+             reqStr(d.senderName, 100) &&
+             (d.get('senderEmail', '') == '' || isValidEmail(d.senderEmail)) &&
+             d.senderRole in ['super_admin', 'admin', 'courier', 'delivery'] &&
+             okStr(d.get('orderId', ''), 120) &&
+             reqStr(d.category, 80) &&
+             d.get('priority', 'normal') in ['normal', 'urgent', 'high'] &&
+             reqStr(d.message, 1000) &&
+             d.status in ['open', 'acknowledged', 'resolved'] &&
+             okStr(d.get('adminReply', ''), 1000) &&
+             okStr(d.get('resolvedBy', ''), 128) &&
+             isValidDate(d.get('resolvedAt', '')) &&
+             isValidDate(d.get('createdAt', '')) &&
+             okInt(d.get('createdAtMs', 0), 9999999999999) &&
+             isValidDate(d.get('updatedAt', ''));
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // 1. USERS (Contains PII: email, phone, addresses — strictly owner or Admin/Super Admin)
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+
+      allow create: if isSignedIn() &&
+                       isValidUser(request.resource.data, uid) &&
+                       (
+                         (
+                           isOwner(uid) &&
+                           uidUnchanged() &&
+                           request.resource.data.get('status', 'active') == 'active' &&
+                           request.resource.data.get('secretCode', '') == '' &&
+                           request.resource.data.get('staffId', '') == '' &&
+                           (
+                             request.resource.data.role == 'user' ||
+                             (isBootstrapSuperAdmin() && request.resource.data.role in ['super_admin', 'admin', 'user']) ||
+                             (isBootstrapAdmin() && request.resource.data.role in ['admin', 'user'])
+                           )
+                         ) ||
+                         isSuperAdmin()
+                       );
+
+      allow update: if isSignedIn() &&
+                       isValidUser(request.resource.data, uid) &&
+                       uidNotModified() &&
+                       (
+                         // Owner updating own profile fields ONLY — role, status, secretCode, staffId, uid, createdAt strictly immutable
+                         (
+                           isOwner(uid) &&
+                           request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+                             'name', 'email', 'phone', 'avatarUrl', 'addresses', 'wishlistIds',
+                             'bag', 'historyIds', 'verified', 'lastLoginAt', 'updatedAt'
+                           ])
+                         ) ||
+                         // Super Admin updating own profile, or managing any user's role, status, staff credentials & customer support fields
+                         (
+                           isSuperAdmin() &&
+                           (
+                             (isOwner(uid) && areImmutableFieldsUnchanged(['uid', 'createdAt'])) ||
+                             request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+                               'role', 'status', 'name', 'email', 'phone', 'secretCode', 'staffId',
+                               'addresses', 'wishlistIds', 'bag', 'updatedAt'
+                             ])
+                           )
+                         )
+                       );
+
+      allow delete: if isSuperAdmin();
+    }
+
+    // 2. ORDERS (Customer ownership + Courier/Delivery fulfillment + Cancellation + Post-Delivery Returns)
+    match /orders/{orderId} {
+      allow read: if isSignedIn() && (isDocOwner() || isDelivery());
+
+      allow create: if isSignedIn() &&
+                       request.resource.data.userId == request.auth.uid &&
+                       isValidOrder(request.resource.data, orderId) &&
+                       isValidLineItem(request.resource.data.items[0]) &&
+                       isValidAddress(request.resource.data.address) &&
+                       request.resource.data.status == 'active' &&
+                       request.resource.data.statusStage == 0 &&
+                       (request.resource.data.get('deliveredAt', '') +
+                        request.resource.data.get('cancelReason', '') +
+                        request.resource.data.get('adminMessage', '') +
+                        request.resource.data.get('returnStatus', '') +
+                        request.resource.data.get('returnReason', '')) == '' &&
+                       (!('createdAt' in request.resource.data) || isValidCreateDate(request.resource.data.createdAt));
+
+      allow update: if isSignedIn() &&
+                       isValidOrder(request.resource.data, orderId) &&
+                       (
+                         (
+                           isDocOwner() &&
+                           (
+                             // Owner self-cancellation ONLY while active and stage <= 1
+                             (
+                               resource.data.status == 'active' &&
+                               resource.data.statusStage <= 1 &&
+                               request.resource.data.status == 'cancelled' &&
+                               request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+                                 'status', 'cancelReason', 'cancelledAt', 'updatedAt'
+                               ])
+                             ) ||
+                             // Owner post-delivery return request ONLY after stage >= 4 (not cancelled)
+                             (
+                               resource.data.status != 'cancelled' &&
+                               resource.data.statusStage >= 4 &&
+                               resource.data.get('returnStatus', '') in ['', 'Rejected'] &&
+                               request.resource.data.get('returnStatus', '') == 'Requested' &&
+                               request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+                                 'returnStatus', 'returnReason', 'updatedAt'
+                               ])
+                             )
+                           )
+                         ) ||
+                         // Courier / Delivery / Admin fulfillment updates (single role lookup; financial/item fields immutable)
+                         isValidOrderStaffUpdate(currentRole())
+                       );
+
+      allow delete: if isSuperAdmin();
+    }
+
+    function isValidOrderStaffUpdate(r) {
+      return r in ['super_admin', 'admin', 'courier', 'delivery'] &&
+             request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+               'statusStage', 'courierPartner', 'awbNumber', 'deliveryAgent',
+               'deliveryZone', 'deliveredAt', 'status', 'eta', 'adminMessage',
+               'trackingLogs', 'returnStatus', 'returnReason', 'updatedAt'
+             ]) &&
+             (
+               r in ['super_admin', 'admin'] ||
+               (
+                 resource.data.status != 'cancelled' &&
+                 request.resource.data.status in ['active', 'delivered'] &&
+                 request.resource.data.statusStage >= resource.data.statusStage &&
+                 (request.resource.data.get('returnStatus', '') == resource.data.get('returnStatus', '') ||
+                  request.resource.data.get('returnStatus', '') != 'Refunded')
+               )
+             );
+    }
+
+    // 3. TRANSACTIONS (Immutable financial audit ledger — delete strictly forbidden)
+    match /transactions/{txnId} {
+      allow read: if isSignedIn() && (isDocOwner() || isAdmin());
+
+      allow create: if isSignedIn() &&
+                       request.resource.data.userId == request.auth.uid &&
+                       isValidTransaction(request.resource.data, txnId) &&
+                       request.resource.data.status in ['Captured', 'Failed', 'Pending'] &&
+                       request.resource.data.get('settledToBank', false) == false &&
+                       (!('createdAt' in request.resource.data) || isValidCreateDate(request.resource.data.createdAt));
+
+      allow update: if isAdmin() &&
+                       isValidTransaction(request.resource.data, txnId) &&
+                       request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+                         'status', 'reason', 'refundedAt', 'refundedBy',
+                         'settledToBank', 'settlementStatus', 'updatedAt'
+                       ]) &&
+                       resource.data.status != 'Refunded' &&
+                       !(resource.data.status == 'Failed' && request.resource.data.status == 'Refunded') &&
+                       !(request.resource.data.get('settledToBank', false) == true &&
+                         resource.data.get('settledToBank', false) == false &&
+                         request.resource.data.status != 'Captured');
+
+      allow delete: if false;
+    }
+
+    // 4. PRODUCTS (Public storefront catalog; Admin CRUD + safe bounded customer stock decrement)
+    match /products/{productId} {
+      allow read: if true;
+
+      allow create: if isAdmin() &&
+                       isValidProduct(request.resource.data, productId);
+
+      allow update: if isValidProduct(request.resource.data, productId) &&
+                       (
+                         // Safe checkout stock decrement: ONLY integer stock (1..10 units down, >= 0) + updatedAt
+                         (
+                           isSignedIn() &&
+                           request.resource.data.diff(resource.data).affectedKeys().hasOnly(['stock', 'updatedAt']) &&
+                           'stock' in resource.data &&
+                           resource.data.stock is int &&
+                           request.resource.data.stock is int &&
+                           request.resource.data.stock >= 0 &&
+                           request.resource.data.stock < resource.data.stock &&
+                           resource.data.stock - request.resource.data.stock <= 10
+                         ) ||
+                         (
+                           isAdmin() &&
+                           areImmutableFieldsUnchanged(['id', 'createdAt', 'createdBy'])
+                         )
+                       );
+
+      allow delete: if isAdmin();
+    }
+
+    // 5. PER-SKU STOCK (Public live stock counts; Admin CRUD + safe bounded customer stock decrement)
+    match /stock/{productId} {
+      allow read: if true;
+
+      allow create: if isAdmin() &&
+                       isValidStockEntry(request.resource.data, productId);
+
+      allow update: if isValidStockEntry(request.resource.data, productId) &&
+                       (
+                         (
+                           isSignedIn() &&
+                           request.resource.data.diff(resource.data).affectedKeys().hasOnly(['quantity', 'updatedAt']) &&
+                           request.resource.data.quantity >= 0 &&
+                           request.resource.data.quantity < resource.data.quantity &&
+                           resource.data.quantity - request.resource.data.quantity <= 10
+                         ) ||
+                         (
+                           isAdmin() &&
+                           areImmutableFieldsUnchanged(['productId'])
+                         )
+                       );
+
+      allow delete: if isAdmin();
+    }
+
+    // 6. BANNERS (Public homepage offer banners; Admin write)
+    match /banners/{bannerId} {
+      allow read: if true;
+
+      allow create: if isAdmin() &&
+                       isValidBanner(request.resource.data, bannerId);
+
+      allow update: if isAdmin() &&
+                       isValidBanner(request.resource.data, bannerId) &&
+                       areImmutableFieldsUnchanged(['id', 'createdAt']);
+
+      allow delete: if isAdmin();
+    }
+
+    // 7. OFFERS (Public live product super-deal overrides; Admin write)
+    match /offers/{offerId} {
+      allow read: if true;
+
+      allow create: if isAdmin() &&
+                       isValidOffer(request.resource.data, offerId);
+
+      allow update: if isAdmin() &&
+                       isValidOffer(request.resource.data, offerId) &&
+                       areImmutableFieldsUnchanged(['id', 'createdAt']);
+
+      allow delete: if isAdmin();
+    }
+
+    // 8. STORE CONFIG (Public storefront config reads; strictly Admin write)
+    match /storeConfig/{docId} {
+      allow read: if true;
+
+      allow create: if isAdmin() &&
+                       isValidStoreConfig(request.resource.data);
+
+      allow update: if isAdmin() &&
+                       isValidStoreConfig(request.resource.data);
+
+      allow delete: if isSuperAdmin();
+    }
+
+    // 9. REVIEWS (Public product reviews without PII; Authenticated create, Author or Admin edit/delete)
+    match /reviews/{reviewId} {
+      allow read: if true;
+
+      allow create: if isSignedIn() &&
+                       request.resource.data.userId == request.auth.uid &&
+                       isValidReview(request.resource.data, reviewId) &&
+                       request.resource.data.get('helpful', 0) == 0 &&
+                       (!('createdAt' in request.resource.data) || isValidCreateDate(request.resource.data.createdAt));
+
+      allow update: if isSignedIn() &&
+                       isValidReview(request.resource.data, reviewId) &&
+                       (
+                         (
+                           isDocOwner() &&
+                           request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+                             'rating', 'title', 'body', 'city', 'photoUrl', 'tags', 'updatedAt'
+                           ])
+                         ) ||
+                         (
+                           isAdmin() &&
+                           request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+                             'rating', 'title', 'body', 'city', 'photoUrl', 'verified', 'helpful', 'tags', 'updatedAt'
+                           ])
+                         )
+                       );
+
+      allow delete: if isSignedIn() && (isDocOwner() || isAdmin());
+    }
+
+    // 10. TEAM (Staff directory containing staff emails — Delivery+ read, Super Admin write only)
+    match /team/{memberId} {
+      allow read: if isDelivery();
+
+      allow create: if isSuperAdmin() &&
+                       isValidTeamMember(request.resource.data, memberId);
+
+      allow update: if isSuperAdmin() &&
+                       isValidTeamMember(request.resource.data, memberId) &&
+                       areImmutableFieldsUnchanged(['id', 'createdAt']);
+
+      allow delete: if isSuperAdmin();
+    }
+
+    // 11. STAFF ISSUES (Real-time Courier / Delivery / Staff -> Super Admin & Admin issue alerts & replies)
+    match /staff_issues/{issueId} {
+      allow read: if isDelivery();
+
+      allow create: if isDelivery() &&
+                       request.resource.data.senderUid == request.auth.uid &&
+                       isValidStaffIssue(request.resource.data, issueId) &&
+                       request.resource.data.status == 'open' &&
+                       request.resource.data.get('adminReply', '') == '' &&
+                       request.resource.data.get('resolvedBy', '') == '' &&
+                       (!('resolvedAt' in request.resource.data) || request.resource.data.resolvedAt == '') &&
+                       (!('createdAt' in request.resource.data) || isValidCreateDate(request.resource.data.createdAt));
+
+      allow update: if isAdmin() &&
+                       isValidStaffIssue(request.resource.data, issueId) &&
+                       areImmutableFieldsUnchanged([
+                         'id', 'senderUid', 'senderEmail', 'senderRole', 'createdAt', 'createdAtMs'
+                       ]);
+
+      allow delete: if isSuperAdmin();
+    }
+
+    // ===============================================================
+    // Default Deny Catch-All (Blocks all unspecified paths/subcollections)
+    // ===============================================================
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

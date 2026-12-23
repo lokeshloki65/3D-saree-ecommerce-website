@@ -1,0 +1,2333 @@
+/* ============================================================================
+   KAAVYA SILKS · FLAGSHIP 3D KANCHIPURAM COUTURE ATELIER
+   Dual-First Responsive Luxury CSS (Desktop 1440x900 + Mobile iPhone 390x844)
+   Palette: Warm Silk Ivory (#FBF7F0) · Pure Studio White (#FFFFFF) ·
+            Imperial Wine (#5B1024) · Antique 22K Gold (#C8973E) · Velvet (#210710)
+   ============================================================================ */
+
+:root {
+  --ivory: #fbf7f0;
+  --ivory-deep: #f4ece0;
+  --white: #ffffff;
+  --wine: #5b1024;
+  --wine-dark: #2c0712;
+  --velvet: #1d060d;
+  --gold: #c8973e;
+  --gold-bright: #f5d88e;
+  --gold-soft: rgba(200, 151, 62, 0.22);
+  --ink: #241317;
+  --ink-muted: #6e585d;
+  --border-soft: rgba(91, 16, 36, 0.11);
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-num: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --cyl-radius: 470px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Keep sticky positioning 100% unbroken across Desktop & Mobile */
+html {
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background: var(--ivory);
+  color: var(--ink);
+  overflow-x: clip;
+  line-height: 1.55;
+}
+
+/* Custom Luxury Imperial Wine & 22K Antique Gold Scrollbar */
+html::-webkit-scrollbar,
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+html::-webkit-scrollbar-track,
+::-webkit-scrollbar-track {
+  background: #22060e;
+}
+html::-webkit-scrollbar-thumb,
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #f5d88e 0%, #c8973e 55%, #8f641c 100%);
+  border-radius: 999px;
+  border: 2px solid #22060e;
+}
+html::-webkit-scrollbar-button,
+::-webkit-scrollbar-button {
+  display: none;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.section-shell {
+  width: min(1320px, calc(100% - 48px));
+  margin: 0 auto;
+  position: relative;
+  z-index: 3;
+}
+
+.kicker-wine {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--wine);
+}
+.kicker-gold {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+
+.couture-h2 {
+  margin-top: 8px;
+  font-family: var(--font-serif);
+  font-size: clamp(38px, 4.6vw, 64px);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.couture-h2 em {
+  font-style: italic;
+  color: var(--wine);
+  font-weight: 600;
+}
+.couture-h2.light {
+  color: #fff8ef;
+}
+.couture-h2.light em {
+  color: var(--gold-bright);
+}
+
+.section-lead {
+  margin-top: 12px;
+  max-width: 520px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink-muted);
+}
+.section-lead.light {
+  color: rgba(255, 244, 228, 0.76);
+  margin-inline: auto;
+}
+
+.section-head-split {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+.section-head-center {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto;
+}
+.section-head-center .section-lead {
+  margin-inline: auto;
+}
+
+/* Reusable Couture CTA Buttons */
+.wine-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 26px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 216, 142, 0.35);
+  background: linear-gradient(135deg, #6e152d 0%, #440a1a 100%);
+  color: #fff8ef;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 14px 32px rgba(91, 16, 36, 0.28);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s ease;
+}
+.wine-cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px rgba(91, 16, 36, 0.42);
+}
+.wine-cta-btn.compact {
+  padding: 11px 22px;
+  font-size: 12px;
+}
+.wine-cta-btn.full {
+  width: 100%;
+}
+.wine-cta-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.gold-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 26px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #f8e2a6 0%, #c8973e 100%);
+  color: #290711;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 14px 34px rgba(200, 151, 62, 0.36);
+  transition: transform 0.3s var(--ease);
+}
+.gold-cta-btn:hover {
+  transform: translateY(-2px);
+}
+
+.ghost-light-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 14px 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 244, 226, 0.3);
+  color: #fff7eb;
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+.ghost-light-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.round-arrow {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border-soft);
+  background: var(--white);
+  color: var(--wine);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(42, 12, 20, 0.08);
+  transition: transform 0.25s var(--ease), background 0.25s ease, color 0.25s ease;
+}
+.round-arrow:hover {
+  background: var(--wine);
+  color: #fff;
+  transform: scale(1.06);
+}
+
+/* ============================================================================
+   FLOATING LIQUID-GLASS COUTURE NAVBAR
+   ============================================================================ */
+.couture-nav {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1320px, calc(100% - 32px));
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(44, 7, 18, 0.74) 0%, rgba(30, 5, 13, 0.86) 100%);
+  backdrop-filter: blur(26px) saturate(165%);
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
+  border: 1px solid rgba(245, 216, 142, 0.26);
+  box-shadow: 0 18px 46px rgba(24, 4, 10, 0.32), inset 0 1px 0 rgba(255, 240, 208, 0.22);
+  color: #fff8ee;
+  transition: background 0.35s ease, box-shadow 0.35s ease;
+}
+
+.brand-crest {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  color: #fff;
+}
+.crest-lotus {
+  width: 34px;
+  height: 22px;
+  color: var(--gold-bright);
+  flex-shrink: 0;
+}
+.crest-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+.crest-text strong {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: #fff8ef;
+}
+.crest-text small {
+  margin-top: 2px;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: var(--gold-bright);
+}
+
+.nav-rail {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+}
+.nav-pill-bg {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 0;
+  border-radius: 999px;
+  background: rgba(245, 216, 142, 0.2);
+  border: 1px solid rgba(245, 216, 142, 0.42);
+  transition: transform 0.45s var(--ease), width 0.45s var(--ease), opacity 0.25s ease;
+  pointer-events: none;
+}
+.nav-btn {
+  position: relative;
+  z-index: 2;
+  background: none;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 246, 232, 0.78);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+.nav-btn:hover,
+.nav-btn.active {
+  color: #ffffff;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.auto-tour-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 216, 142, 0.46);
+  background: rgba(245, 216, 142, 0.14);
+  color: var(--gold-bright);
+  font-family: var(--font-num);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.auto-tour-btn:hover,
+.auto-tour-btn.is-running {
+  background: linear-gradient(135deg, #f5d88e, #c8973e);
+  color: #2c0712;
+}
+
+.bag-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+.bag-pill-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+.bag-badge {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--gold-bright);
+  color: #2c0712;
+  font-family: var(--font-num);
+  font-size: 11px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+
+/* ============================================================================
+   ACT 1: LIVING SILK CURTAIN -> GRAND CHANDELIER SHOWROOM HERO
+   ============================================================================ */
+.curtain-runway {
+  position: relative;
+  height: 280vh;
+  background: #24060d;
+  z-index: 5;
+}
+.curtain-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  background: #24060d;
+}
+.curtain-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.curtain-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 75% 70% at 50% 45%, transparent 35%, rgba(28, 5, 11, 0.56) 100%),
+    linear-gradient(180deg, rgba(28, 5, 11, 0.42) 0%, transparent 24%, transparent 72%, rgba(28, 5, 11, 0.72) 100%);
+}
+
+.hero-stage-copy {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 24px;
+  color: #fffaf2;
+  transition: opacity 0.2s linear;
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: rgba(34, 6, 14, 0.62);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(245, 216, 142, 0.46);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: var(--gold-bright);
+}
+.hero-display {
+  margin-top: 20px;
+  font-family: var(--font-serif);
+  font-size: clamp(54px, 7.8vw, 114px);
+  font-weight: 600;
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  text-shadow: 0 18px 54px rgba(24, 4, 10, 0.68);
+}
+.hero-display em {
+  font-style: italic;
+  color: var(--gold-bright);
+}
+.hero-sub {
+  margin-top: 18px;
+  max-width: 560px;
+  font-size: clamp(14px, 1.3vw, 17px);
+  color: rgba(255, 248, 238, 0.9);
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.65);
+}
+.hero-scroll-pill {
+  margin-top: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 216, 142, 0.56);
+  background: rgba(34, 6, 14, 0.64);
+  backdrop-filter: blur(20px);
+  color: #fff8ef;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.3s var(--ease), background 0.3s ease;
+}
+.hero-scroll-pill:hover {
+  transform: translateY(2px);
+  background: rgba(91, 16, 36, 0.9);
+}
+
+.hero-corner-story {
+  position: absolute;
+  bottom: 72px;
+  z-index: 6;
+  max-width: 420px;
+  padding: 20px 26px;
+  border-radius: 22px;
+  background: rgba(30, 5, 12, 0.66);
+  backdrop-filter: blur(22px);
+  border: 1px solid rgba(245, 216, 142, 0.28);
+  color: #fff8ef;
+  pointer-events: none;
+}
+.hero-corner-story.left {
+  left: max(28px, 4vw);
+}
+.hero-corner-story.right {
+  right: max(28px, 4vw);
+  text-align: right;
+}
+.story-num {
+  display: block;
+  font-family: var(--font-num);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: var(--gold-bright);
+}
+.hero-corner-story h2 {
+  margin-top: 6px;
+  font-family: var(--font-serif);
+  font-size: clamp(26px, 2.5vw, 36px);
+  font-weight: 600;
+  line-height: 1.08;
+}
+.hero-corner-story p {
+  margin-top: 6px;
+  font-size: 13.5px;
+  color: rgba(255, 246, 232, 0.82);
+}
+
+.silk-marquee {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 8;
+  height: 40px;
+  background: linear-gradient(90deg, #3c0917 0%, #5b1024 50%, #3c0917 100%);
+  border-top: 1px solid rgba(245, 216, 142, 0.34);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.silk-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeRoll 26s linear infinite;
+}
+.marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding-right: 28px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: #fff5e3;
+  white-space: nowrap;
+}
+.marquee-group i {
+  font-style: normal;
+  color: var(--gold-bright);
+}
+@keyframes marqueeRoll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ============================================================================
+   ACT 2: SIX SIGNATURE WEAVES (WARM SILK IVORY ARCHES)
+   ============================================================================ */
+.weaves-section {
+  padding: 96px 0 84px;
+  background: linear-gradient(180deg, var(--ivory) 0%, #ffffff 100%);
+}
+.arches-grid {
+  margin-top: 44px;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 18px;
+}
+.weave-arch-card {
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.45s var(--ease);
+}
+.weave-arch-card:hover {
+  transform: translateY(-10px);
+}
+.arch-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4.2;
+  border-radius: 999px 999px 22px 22px;
+  background: var(--arch-tint);
+  border: 1px solid rgba(91, 16, 36, 0.12);
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 16px 8px 0;
+  box-shadow: 0 18px 36px rgba(42, 12, 20, 0.08);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+.weave-arch-card:hover .arch-frame {
+  border-color: var(--arch-accent);
+  box-shadow: 0 24px 48px rgba(91, 16, 36, 0.18);
+}
+.arch-halo {
+  position: absolute;
+  inset: 14% 12% 20%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--arch-accent) 0%, transparent 70%);
+  opacity: 0.14;
+  transition: opacity 0.35s ease;
+}
+.weave-arch-card:hover .arch-halo {
+  opacity: 0.28;
+}
+.arch-frame img {
+  position: relative;
+  z-index: 2;
+  height: 94%;
+  width: auto;
+  object-fit: contain;
+  transition: transform 0.55s var(--ease);
+}
+.weave-arch-card:hover .arch-frame img {
+  transform: scale(1.06);
+}
+.arch-meta {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.arch-meta strong {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.arch-meta span {
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+.arch-meta em {
+  margin-top: 2px;
+  font-style: normal;
+  font-family: var(--font-num);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--arch-accent);
+}
+
+/* ============================================================================
+   ACT 3: "TRY THE LOOK" — 3D DEPTH-OF-FIELD MODEL RUNWAY (PURE STUDIO WHITE!)
+   ============================================================================ */
+.try-look-section {
+  padding: 96px 0 104px;
+  background: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+.look-swatches {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.swatch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px 7px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(36, 19, 23, 0.12);
+  background: var(--ivory);
+  cursor: pointer;
+  transition: all 0.3s var(--ease);
+}
+.swatch-btn:hover {
+  border-color: var(--sw);
+  transform: translateY(-2px);
+}
+.swatch-btn.active {
+  background: var(--white);
+  border-color: var(--sw);
+  box-shadow: 0 8px 24px -6px var(--sw);
+}
+.swatch-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--sw);
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.14);
+}
+.swatch-tip {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.try-look-grid {
+  margin-top: 38px;
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  align-items: center;
+  gap: 36px;
+}
+
+.runway-stage {
+  position: relative;
+  height: 620px;
+  border-radius: 34px;
+  background: radial-gradient(ellipse 75% 70% at 50% 48%, #ffffff 0%, #fbf7f1 74%, #f4ebdf 100%);
+  border: 1px solid rgba(91, 16, 36, 0.09);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: 20px;
+}
+.runway-watermark {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-serif);
+  font-size: clamp(72px, 11vw, 152px);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--look-accent);
+  opacity: 0.08;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: color 0.6s ease;
+}
+.runway-floor-glow {
+  position: absolute;
+  bottom: 58px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 340px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, var(--look-accent) 0%, transparent 72%);
+  opacity: 0.22;
+  filter: blur(18px);
+  pointer-events: none;
+}
+
+.runway-models {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  perspective: 1400px;
+}
+.runway-model-item {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  height: 515px;
+  width: 320px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transition: transform 0.72s var(--ease), opacity 0.6s var(--ease), filter 0.6s var(--ease);
+  will-change: transform, opacity;
+}
+.runway-model-item img {
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 22px 34px rgba(42, 12, 20, 0.16));
+}
+.runway-model-item.slot-active {
+  transform: translateX(-50%) scale(1.04);
+  opacity: 1;
+  z-index: 10;
+  filter: blur(0px);
+}
+.runway-model-item.slot-left-1 {
+  transform: translateX(-118%) scale(0.8);
+  opacity: 0.85;
+  z-index: 6;
+  filter: blur(1.4px) saturate(0.92);
+}
+.runway-model-item.slot-right-1 {
+  transform: translateX(18%) scale(0.8);
+  opacity: 0.85;
+  z-index: 6;
+  filter: blur(1.4px) saturate(0.92);
+}
+.runway-model-item.slot-left-2 {
+  transform: translateX(-176%) scale(0.64);
+  opacity: 0.45;
+  z-index: 3;
+  filter: blur(3.5px);
+}
+.runway-model-item.slot-right-2 {
+  transform: translateX(76%) scale(0.64);
+  opacity: 0.45;
+  z-index: 3;
+  filter: blur(3.5px);
+}
+.runway-model-item.slot-hidden {
+  transform: translateX(-50%) scale(0.5);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.runway-nav-bar {
+  position: relative;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+.runway-counter {
+  font-family: var(--font-num);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+.runway-counter strong {
+  color: var(--wine);
+  font-size: 15px;
+}
+
+/* Complete-Look Couture Dossier */
+.look-dossier {
+  padding: 32px 30px;
+  border-radius: 30px;
+  background: var(--ivory);
+  border: 1px solid rgba(91, 16, 36, 0.11);
+  box-shadow: 0 24px 54px rgba(42, 12, 20, 0.08);
+}
+.dossier-kicker {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  color: var(--gold);
+}
+.dossier-title {
+  margin-top: 8px;
+  font-family: var(--font-serif);
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.08;
+  color: var(--ink);
+}
+.dossier-note {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+.dossier-chips {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.dossier-chips span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--white);
+  border: 1px solid rgba(91, 16, 36, 0.1);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.dossier-pieces {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.piece-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: var(--white);
+  border: 1px solid rgba(91, 16, 36, 0.1);
+}
+.piece-toggle {
+  cursor: pointer;
+  transition: border-color 0.25s ease;
+}
+.piece-toggle.is-checked {
+  border-color: var(--wine);
+  background: #fffdfb;
+}
+.piece-thumb {
+  width: 52px;
+  height: 60px;
+  object-fit: contain;
+  border-radius: 10px;
+  background: var(--ivory);
+  padding: 4px;
+  flex-shrink: 0;
+}
+.piece-info {
+  flex: 1;
+  min-width: 0;
+}
+.piece-info small {
+  display: block;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: var(--gold);
+}
+.piece-info strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.piece-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.piece-price {
+  font-family: var(--font-num);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--wine);
+  white-space: nowrap;
+}
+.piece-right input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--wine);
+}
+.dossier-cta-bar {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(91, 16, 36, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.dossier-cta-bar small {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: var(--ink-muted);
+}
+.dossier-total {
+  display: block;
+  font-family: var(--font-num);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* ============================================================================
+   ACT 4: "PICK A SILK" — 3D CURVED HERITAGE POSTER FAN
+   ============================================================================ */
+.pick-silk-section {
+  padding: 96px 0 92px;
+  background: linear-gradient(180deg, var(--ivory) 0%, #f5ece0 100%);
+  overflow: hidden;
+}
+.fan-stage {
+  margin-top: 38px;
+  height: 495px;
+  position: relative;
+  perspective: 1500px;
+}
+.fan-cards {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+.poster-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 288px;
+  height: 438px;
+  border-radius: 26px;
+  border: 1px solid rgba(255, 240, 210, 0.34);
+  padding: 20px 18px 16px;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  box-shadow: 0 28px 56px rgba(28, 6, 12, 0.26);
+  transition: transform 0.75s var(--ease), opacity 0.6s ease, box-shadow 0.45s ease;
+  will-change: transform, opacity;
+}
+.poster-card.is-center {
+  box-shadow: 0 36px 76px rgba(28, 6, 12, 0.42), 0 0 0 2px var(--p-accent);
+}
+.poster-top {
+  text-align: left;
+  position: relative;
+  z-index: 3;
+}
+.poster-origin {
+  display: block;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--p-accent);
+}
+.poster-title {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--font-num);
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.05;
+}
+.poster-img-wrap {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin: 4px 0;
+  overflow: hidden;
+}
+.poster-img-wrap img {
+  height: 295px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.48));
+}
+.poster-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 11px;
+}
+.poster-foot em {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--p-accent);
+}
+.fan-controls {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+.fan-active-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: var(--white);
+  border: 1px solid var(--border-soft);
+  font-size: 12.5px;
+  color: var(--ink);
+  box-shadow: 0 8px 20px rgba(42, 12, 20, 0.07);
+}
+.fan-active-pill svg {
+  color: var(--gold);
+}
+.fan-active-pill span {
+  color: var(--ink-muted);
+}
+
+/* ============================================================================
+   ACT 5: "EVERY SILK, ON THE RAIL" — 3D INTERACTIVE WOODEN-HANGER RACK
+   ============================================================================ */
+.rail-section {
+  padding: 100px 0 96px;
+  background: var(--white);
+  overflow: hidden;
+}
+.rail-filter-pills {
+  margin-top: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.cat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border-soft);
+  background: var(--ivory);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.28s var(--ease);
+}
+.cat-pill small {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(91, 16, 36, 0.09);
+  font-family: var(--font-num);
+  font-size: 11px;
+  color: var(--wine);
+}
+.cat-pill.active {
+  background: var(--wine);
+  border-color: var(--wine);
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(91, 16, 36, 0.28);
+}
+.cat-pill.active small {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--gold-bright);
+}
+
+.boutique-rack-stage {
+  margin-top: 50px;
+  position: relative;
+  padding-top: 12px;
+}
+.brass-rail-bar {
+  position: relative;
+  height: 10px;
+  width: 100%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f3e0ae 0%, #c8973e 52%, #7c5617 100%);
+  box-shadow: 0 8px 20px rgba(72, 46, 12, 0.22);
+}
+.rail-cap {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff0c2, #a97622);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+.rail-cap.left { left: -6px; }
+.rail-cap.right { right: -6px; }
+
+.rack-hangers-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 12px 24px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.rack-hangers-row::-webkit-scrollbar {
+  display: none;
+}
+
+.hanger-slot {
+  flex: 0 0 auto;
+  width: 118px;
+  background: none;
+  border: none;
+  padding: 0;
+  margin-top: -24px;
+  cursor: pointer;
+  transform-origin: top center;
+  transition: width 0.55s var(--ease), transform 0.55s var(--ease), filter 0.45s ease, opacity 0.45s ease;
+  filter: blur(1.2px) saturate(0.88);
+  opacity: 0.78;
+}
+.hanger-slot.is-focused {
+  width: 248px;
+  filter: blur(0px) saturate(1.06);
+  opacity: 1;
+  z-index: 8;
+}
+.hanger-swing-wrap {
+  width: 100%;
+  transform-origin: top center;
+  transition: transform 0.6s var(--ease);
+}
+.hanger-slot.is-focused .hanger-swing-wrap {
+  animation: gentleSway 3.4s ease-in-out infinite;
+}
+@keyframes gentleSway {
+  0%, 100% { transform: rotate(-1.6deg) scale(1.03); }
+  50% { transform: rotate(1.6deg) scale(1.03); }
+}
+.hanger-swing-wrap img {
+  width: 100%;
+  height: 330px;
+  object-fit: contain;
+  object-position: top center;
+  filter: drop-shadow(0 20px 26px rgba(42, 12, 20, 0.16));
+}
+
+.rail-spotlight-dock {
+  margin: 18px auto 0;
+  max-width: 780px;
+  padding: 18px 26px;
+  border-radius: 999px;
+  background: var(--ivory);
+  border: 1px solid rgba(91, 16, 36, 0.14);
+  box-shadow: 0 18px 44px rgba(42, 12, 20, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.rsd-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.rsd-info strong {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.1;
+}
+.rsd-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.rsd-price {
+  font-family: var(--font-num);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--wine);
+}
+
+/* ============================================================================
+   ACT 6: "DRAPED IN LIGHT" — 3D ROTATING ROYAL WINE VELVET CYLINDER WALL
+   ============================================================================ */
+.velvet-wall-section {
+  position: relative;
+  padding: 108px 0 116px;
+  background: radial-gradient(ellipse 90% 80% at 50% 45%, #3c0a18 0%, #21060e 58%, #140308 100%);
+  overflow: hidden;
+  color: #fff8ef;
+}
+.velvet-glow-orb {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  width: 760px;
+  height: 460px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200, 151, 62, 0.24) 0%, transparent 68%);
+  filter: blur(70px);
+  pointer-events: none;
+}
+
+.cylinder-viewport {
+  margin-top: 52px;
+  height: 440px;
+  perspective: 1550px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cylinder-ring {
+  position: relative;
+  width: 240px;
+  height: 365px;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.cylinder-panel {
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  background: linear-gradient(170deg, var(--panel-bg) 0%, #150409 100%);
+  border: 1px solid rgba(245, 216, 142, 0.34);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 12px 12px 14px;
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.55);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.cp-img-wrap {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+}
+.cp-img-wrap img {
+  height: 268px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.55));
+}
+.cp-caption {
+  padding-top: 10px;
+  border-top: 1px solid rgba(245, 216, 142, 0.22);
+  text-align: center;
+}
+.cp-caption small {
+  display: block;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+.cp-caption strong {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-serif);
+  font-size: 21px;
+  color: #fff;
+}
+.cp-caption span {
+  font-family: var(--font-num);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: rgba(255, 244, 224, 0.78);
+}
+
+/* ============================================================================
+   ACT 7: "FEEL THE DRAPE" LIVE HD FILM + BRIDAL COLLECTION ARCH FAN
+   ============================================================================ */
+.drape-motion-section {
+  padding: 100px 0 92px;
+  background: var(--ivory);
+}
+.cinema-video-frame {
+  margin-top: 34px;
+  position: relative;
+  border-radius: 32px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: #24060d;
+  border: 1px solid rgba(91, 16, 36, 0.16);
+  box-shadow: 0 32px 72px rgba(42, 12, 20, 0.2);
+}
+.drape-hd-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.video-glass-badge {
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: rgba(34, 6, 14, 0.64);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(245, 216, 142, 0.42);
+  color: var(--gold-bright);
+  font-family: var(--font-num);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+.video-caption-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 36px 28px 24px;
+  background: linear-gradient(180deg, transparent 0%, rgba(28, 5, 11, 0.82) 100%);
+  color: #fff8ef;
+}
+.video-caption-overlay small {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: var(--gold-bright);
+}
+.video-caption-overlay strong {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 2.4vw, 32px);
+  font-weight: 600;
+}
+
+.bridal-fan-block {
+  margin-top: 76px;
+  text-align: center;
+}
+.bridal-fan-head h3 {
+  margin-top: 8px;
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 3.6vw, 48px);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.bridal-arches-fan {
+  margin-top: 40px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 16px;
+  padding: 16px 0 28px;
+}
+.bridal-arch-item {
+  width: 224px;
+  background: var(--white);
+  border: 1px solid rgba(200, 151, 62, 0.34);
+  border-radius: 999px 999px 24px 24px;
+  padding: 14px 12px 18px;
+  cursor: pointer;
+  transform: translateY(var(--arch-y)) rotate(var(--arch-rot));
+  box-shadow: 0 20px 44px rgba(42, 12, 20, 0.12);
+  transition: transform 0.55s var(--ease), border-color 0.3s ease, box-shadow 0.4s ease;
+}
+.bridal-arch-item.is-active {
+  transform: translateY(-16px) rotate(0deg) scale(1.07);
+  border-color: var(--wine);
+  box-shadow: 0 32px 68px rgba(91, 16, 36, 0.24);
+}
+.ba-img-box {
+  height: 274px;
+  border-radius: 999px 999px 14px 14px;
+  background: linear-gradient(180deg, #fdf6eb 0%, #f5e6d2 100%);
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.ba-img-box img {
+  height: 94%;
+  width: auto;
+  object-fit: contain;
+}
+.ba-info {
+  margin-top: 12px;
+}
+.ba-info small {
+  display: block;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.ba-info strong {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--font-serif);
+  font-size: 22px;
+  color: var(--ink);
+}
+.ba-info span {
+  font-family: var(--font-num);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--wine);
+}
+
+.bridal-quick-bar {
+  margin: 14px auto 0;
+  max-width: 640px;
+  padding: 14px 22px;
+  border-radius: 999px;
+  background: var(--white);
+  border: 1px solid var(--border-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.bridal-quick-bar > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+.bridal-quick-bar > span svg {
+  color: var(--gold);
+}
+.bridal-quick-bar > span strong {
+  color: var(--ink);
+}
+
+/* ============================================================================
+   ACT 8: 100% ORIGINAL — MUHURTHAM DAYLIGHT ↔ RECEPTION GOLD + 2.5X ZARI LOUPE
+   ============================================================================ */
+.zari-studio-section {
+  padding: 104px 0;
+  background: var(--white);
+}
+.zari-grid {
+  display: grid;
+  grid-template-columns: 0.94fr 1.06fr;
+  align-items: center;
+  gap: 54px;
+}
+.zari-meter-card {
+  margin-top: 28px;
+  padding: 20px 24px;
+  border-radius: 22px;
+  background: var(--ivory);
+  border: 1px solid var(--border-soft);
+}
+.zm-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.zm-row small {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  color: var(--ink-muted);
+}
+.zm-row strong {
+  font-family: var(--font-num);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--wine);
+}
+.zm-status {
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+}
+.zm-bar {
+  margin-top: 12px;
+  height: 5px;
+  border-radius: 99px;
+  background: rgba(91, 16, 36, 0.12);
+  overflow: hidden;
+}
+.zm-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #b87414, #f5d88e, #5b1024);
+  transition: width 0.25s ease;
+}
+
+.zari-preset-pills {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.zari-preset-pills button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border-soft);
+  background: var(--ivory);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.zari-preset-pills button.active,
+.zari-preset-pills button:hover {
+  background: var(--wine);
+  border-color: var(--wine);
+  color: #fff;
+}
+.zari-loupe-hint {
+  margin-top: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+.zari-loupe-hint svg {
+  color: var(--gold);
+}
+
+.zari-compare-box {
+  position: relative;
+  width: min(560px, 100%);
+  margin-inline: auto;
+  aspect-ratio: 1 / 1;
+  border-radius: 30px;
+  overflow: hidden;
+  border: 1px solid rgba(200, 151, 62, 0.42);
+  box-shadow: 0 32px 72px rgba(42, 12, 20, 0.18);
+  cursor: ew-resize;
+  user-select: none;
+  touch-action: none;
+}
+.zari-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.zari-reception {
+  filter: brightness(0.76) contrast(1.24) saturate(1.32) sepia(0.24);
+}
+.zari-daylight {
+  filter: brightness(1.06) contrast(1.04) saturate(1.06);
+}
+.zari-candle-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 45%, rgba(255, 208, 102, 0.2) 0%, rgba(42, 8, 16, 0.45) 100%);
+}
+.zari-day-clip {
+  position: absolute;
+  inset: 0;
+}
+.zari-blade {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 44px;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  z-index: 4;
+}
+.zari-beam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2.5px;
+  background: linear-gradient(180deg, transparent, #f8e2a2, #ffffff, #f8e2a2, transparent);
+  box-shadow: 0 0 20px rgba(248, 226, 162, 0.9);
+}
+.zari-knob {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(44, 7, 18, 0.88);
+  border: 2px solid var(--gold-bright);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.zari-loupe-lens {
+  position: absolute;
+  width: 148px;
+  height: 148px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 2.5px solid var(--gold-bright);
+  background-size: 250%;
+  background-repeat: no-repeat;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.52), inset 0 0 18px rgba(248, 226, 162, 0.35);
+  pointer-events: none;
+  z-index: 6;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 10px;
+}
+.zari-loupe-lens span {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(34, 6, 14, 0.8);
+  color: var(--gold-bright);
+  font-family: var(--font-num);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.zari-corner {
+  position: absolute;
+  bottom: 16px;
+  z-index: 5;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(34, 6, 14, 0.72);
+  backdrop-filter: blur(12px);
+  font-family: var(--font-num);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #fff8ef;
+}
+.zari-corner.left { left: 16px; }
+.zari-corner.right { right: 16px; color: var(--gold-bright); }
+
+/* ============================================================================
+   ACT 9: "THREE SILKS, ONE WEAVE" + FLAGSHIP COUTURE FOOTER
+   ============================================================================ */
+.weaver-section {
+  padding: 96px 0 0;
+  background: linear-gradient(180deg, var(--ivory) 0%, #f3e9db 100%);
+}
+.weaver-stage-card {
+  margin-top: 40px;
+  border-radius: 34px;
+  background: var(--white);
+  border: 1px solid rgba(91, 16, 36, 0.11);
+  box-shadow: 0 28px 64px rgba(42, 12, 20, 0.1);
+  overflow: hidden;
+}
+.weaver-canvas-wrap {
+  width: 100%;
+  height: 250px;
+  background: radial-gradient(ellipse 80% 90% at 50% 50%, #fffdf9 0%, #f7efe2 100%);
+  border-bottom: 1px solid rgba(91, 16, 36, 0.08);
+}
+.weaver-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.weaver-controls {
+  padding: 28px 32px 32px;
+}
+.weaver-swatches {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.w-swatch {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.25s var(--ease);
+}
+.w-swatch:hover {
+  transform: translateY(-4px);
+}
+.ws-orb {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, var(--ws), var(--wc));
+  border: 2.5px solid #fff;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18), 0 0 0 1px rgba(0, 0, 0, 0.1);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-num);
+  font-size: 14px;
+  font-weight: 800;
+  color: #fff;
+}
+.w-swatch.is-picked .ws-orb {
+  transform: scale(1.14);
+  box-shadow: 0 0 0 3px var(--wine), 0 12px 24px rgba(91, 16, 36, 0.3);
+}
+.w-swatch small {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+.w-swatch.is-picked small {
+  color: var(--wine);
+}
+
+.weaver-summary-bar {
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(91, 16, 36, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.weaver-summary-bar small {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+}
+.weaver-summary-bar strong {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--font-serif);
+  font-size: 28px;
+  color: var(--ink);
+}
+.ws-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.ws-price {
+  font-family: var(--font-num);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--wine);
+}
+
+/* Flagship Royal Wine Couture Footer */
+.couture-footer {
+  margin-top: 96px;
+  background: linear-gradient(160deg, #3c0a18 0%, #1d050c 100%);
+  color: #fff8ef;
+  padding: 76px 0 34px;
+}
+.footer-shell {
+  width: min(1320px, calc(100% - 48px));
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 44px;
+  flex-wrap: wrap;
+}
+.footer-eyebrow {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.26em;
+  color: var(--gold-bright);
+}
+.footer-brand h2 {
+  margin-top: 10px;
+  font-family: var(--font-serif);
+  font-size: clamp(38px, 4.4vw, 60px);
+  font-weight: 600;
+  line-height: 1.04;
+}
+.footer-brand h2 em {
+  color: var(--gold-bright);
+  font-style: italic;
+}
+.footer-brand p {
+  margin-top: 12px;
+  max-width: 540px;
+  font-size: 15px;
+  color: rgba(255, 244, 226, 0.76);
+}
+.footer-cta-row {
+  margin-top: 26px;
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.footer-info-cols {
+  display: flex;
+  gap: 42px;
+  flex-wrap: wrap;
+}
+.footer-info-cols small {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  color: var(--gold-bright);
+}
+.footer-info-cols strong {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-num);
+  font-size: 18px;
+}
+.footer-info-cols span {
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: rgba(255, 244, 226, 0.72);
+}
+
+.footer-bottom-bar {
+  width: min(1320px, calc(100% - 48px));
+  margin: 50px auto 0;
+  padding-top: 22px;
+  border-top: 1px solid rgba(245, 216, 142, 0.2);
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: rgba(255, 244, 226, 0.6);
+}
+
+/* ============================================================================
+   SLIDE-OVER BOUTIQUE BAG DRAWER & TOAST
+   ============================================================================ */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 190;
+  background: rgba(20, 4, 9, 0.56);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+.drawer-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.cart-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(420px, 92vw);
+  z-index: 200;
+  background: var(--ivory);
+  border-left: 1px solid rgba(91, 16, 36, 0.14);
+  box-shadow: -20px 0 60px rgba(24, 4, 10, 0.26);
+  transform: translateX(102%);
+  transition: transform 0.45s var(--ease);
+  display: flex;
+  flex-direction: column;
+}
+.cart-drawer.is-open {
+  transform: translateX(0);
+}
+.cd-head {
+  padding: 24px;
+  border-bottom: 1px solid var(--border-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.cd-head small {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  color: var(--gold);
+}
+.cd-head h3 {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  color: var(--ink);
+}
+.cd-close {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border-soft);
+  background: var(--white);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.cd-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.cd-empty {
+  text-align: center;
+  padding: 64px 20px;
+  color: var(--ink-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.cd-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  border-radius: 18px;
+  background: var(--white);
+  border: 1px solid var(--border-soft);
+}
+.cd-item img {
+  width: 58px;
+  height: 74px;
+  object-fit: contain;
+  border-radius: 10px;
+  background: var(--ivory);
+}
+.cd-item-info {
+  flex: 1;
+}
+.cd-item-info small {
+  display: block;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.cd-item-info strong {
+  display: block;
+  font-size: 13.5px;
+  color: var(--ink);
+}
+.cd-item-info span {
+  font-family: var(--font-num);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--wine);
+}
+.cd-remove {
+  background: none;
+  border: none;
+  color: var(--ink-muted);
+  cursor: pointer;
+  padding: 6px;
+}
+.cd-remove:hover {
+  color: var(--wine);
+}
+.cd-foot {
+  padding: 20px 24px 24px;
+  border-top: 1px solid var(--border-soft);
+  background: var(--white);
+}
+.cd-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 14px;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+.cd-total-row strong {
+  font-family: var(--font-num);
+  font-size: 24px;
+  color: var(--ink);
+}
+
+.atelier-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translate(-50%, 110px);
+  z-index: 260;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 22px;
+  border-radius: 999px;
+  background: #290711;
+  border: 1px solid rgba(245, 216, 142, 0.44);
+  color: #fff8ef;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.34);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.45s var(--ease), opacity 0.3s ease;
+}
+.atelier-toast.is-visible {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  pointer-events: auto;
+}
+.toast-gem {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+}
+
+/* ============================================================================
+   DUAL-FIRST MOBILE iPHONE RESPONSIVE PERFECTION (<= 960px & <= 640px)
+   ============================================================================ */
+@media (max-width: 1080px) {
+  .nav-rail {
+    display: none;
+  }
+  .arches-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .try-look-grid,
+  .zari-grid {
+    grid-template-columns: 1fr;
+  }
+  .bridal-arches-fan {
+    overflow-x: auto;
+    justify-content: flex-start;
+    padding: 20px 14px 32px;
+  }
+  .bridal-arch-item {
+    flex: 0 0 210px;
+    transform: none !important;
+  }
+  .bridal-arch-item.is-active {
+    transform: translateY(-8px) scale(1.03) !important;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --cyl-radius: 260px;
+  }
+  .section-shell {
+    width: calc(100% - 28px);
+  }
+  .couture-nav {
+    top: 10px;
+    width: calc(100% - 20px);
+    padding: 8px 12px;
+  }
+  .crest-text strong {
+    font-size: 16px;
+    letter-spacing: 0.16em;
+  }
+  .crest-text small,
+  .bag-label {
+    display: none;
+  }
+  .auto-tour-btn {
+    padding: 7px 11px;
+    font-size: 10px;
+  }
+  .bag-pill-btn {
+    padding: 7px 10px;
+  }
+
+  .hero-corner-story {
+    bottom: 54px;
+    left: 14px !important;
+    right: 14px !important;
+    max-width: none;
+    text-align: left !important;
+    padding: 16px 18px;
+  }
+
+  .weaves-section,
+  .try-look-section,
+  .pick-silk-section,
+  .rail-section,
+  .velvet-wall-section,
+  .drape-motion-section,
+  .zari-studio-section,
+  .weaver-section {
+    padding: 66px 0;
+  }
+  .weaver-section {
+    padding-bottom: 0;
+  }
+
+  .arches-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .arch-meta strong {
+    font-size: 17px;
+  }
+
+  .look-swatches {
+    gap: 7px;
+  }
+  .swatch-btn {
+    padding: 5px 10px 5px 6px;
+  }
+  .swatch-tip {
+    font-size: 10.5px;
+  }
+  .runway-stage {
+    height: 455px;
+    border-radius: 24px;
+  }
+  .runway-model-item {
+    height: 360px;
+    width: 225px;
+  }
+  .runway-model-item.slot-left-1 {
+    transform: translateX(-106%) scale(0.76);
+  }
+  .runway-model-item.slot-right-1 {
+    transform: translateX(6%) scale(0.76);
+  }
+  .runway-model-item.slot-left-2,
+  .runway-model-item.slot-right-2 {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .look-dossier {
+    padding: 22px 18px;
+    border-radius: 24px;
+  }
+  .dossier-title {
+    font-size: 26px;
+  }
+
+  .fan-stage {
+    height: 390px;
+  }
+  .poster-card {
+    width: 224px;
+    height: 348px;
+    padding: 14px;
+  }
+  .poster-img-wrap img {
+    height: 222px;
+  }
+  .poster-title {
+    font-size: 20px;
+  }
+
+  .rack-hangers-row {
+    justify-content: flex-start;
+    padding: 0 10px 18px;
+  }
+  .hanger-slot {
+    width: 96px;
+  }
+  .hanger-slot.is-focused {
+    width: 190px;
+  }
+  .hanger-swing-wrap img {
+    height: 248px;
+  }
+  .rail-spotlight-dock {
+    border-radius: 24px;
+    padding: 16px 18px;
+  }
+
+  .cylinder-viewport {
+    height: 350px;
+  }
+  .cylinder-ring {
+    width: 178px;
+    height: 278px;
+  }
+  .cp-img-wrap img {
+    height: 196px;
+  }
+
+  .cinema-video-frame {
+    border-radius: 20px;
+    aspect-ratio: 4 / 3;
+  }
+  .video-glass-badge {
+    top: 12px;
+    left: 12px;
+    font-size: 9px;
+    padding: 6px 12px;
+  }
+  .video-caption-overlay {
+    padding: 24px 16px 14px;
+  }
+
+  .zari-compare-box {
+    border-radius: 22px;
+  }
+  .zari-loupe-lens {
+    width: 112px;
+    height: 112px;
+  }
+  .weaver-controls {
+    padding: 20px 16px 24px;
+  }
+  .weaver-summary-bar strong {
+    font-size: 22px;
+  }
+}
